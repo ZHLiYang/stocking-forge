@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Preview site share cards: shareable URLs (`?preset=<id>` for presets,
+  `?custom=type=…;length=…;…` with all 10 axes for custom specs, restored
+  on open), copy-share-link button, canvas PNG share-card export
+  (1200×630 and 1080×1080, schematic preview labelled as such), and
+  Open Graph / Twitter card meta.
 - Live preview site (GitHub Pages): root `index.html` single-file static
   page at https://zhliyang.github.io/stocking-forge/ — preset browser
   (search + type/colour/pattern filters), SVG schematic preview by spec
