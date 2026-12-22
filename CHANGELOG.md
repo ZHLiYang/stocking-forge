@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Live preview site (GitHub Pages): root `index.html` single-file static
+  page at https://zhliyang.github.io/stocking-forge/ — preset browser
+  (search + type/colour/pattern filters), SVG schematic preview by spec
+  (length/colour/denier opacity/pattern/trim/seam; labelled schematic,
+  not an AI render), 10-axis customization with live anime + photoreal
+  prompt copy (JS adapter verified identical to `scripts/build_prompt.py`
+  on all embedded presets), gallery of the six example pairs, zh/en UI.
 - AI discoverability: root `llms.txt` (one-line summary, install command,
   CLI examples, key-file links, use / do-not-use boundaries) so AI
   assistants and search engines can find and correctly use the project.

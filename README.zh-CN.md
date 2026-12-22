@@ -7,6 +7,8 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-purple.svg)](skills/stocking-forge/SKILL.md)
 
+**▶ 在线预览 / Live preview：https://zhliyang.github.io/stocking-forge/** —— 浏览全部预设、预览长度/颜色/厚度/图案、一键复制动漫与写真双轨提示词。
+
 > 一个结构化的 Agent Skill，用于设计和生成丝袜类 legwear——动漫插画与写真级时尚摄影两种渲染，共用一套参数体系。
 
 **一个设计，两种渲染。** 只需描述一次丝袜（类型、长度、丹尼尔数、材质、图案、袜口、颜色），Stocking Forge 就能把它翻译成可直接用于模型的提示词：动漫模型用标签风（Illustrious / NoobAI / NovelAI 风格），写真模型用自然语言（Flux / SDXL / GPT Image 风格）。

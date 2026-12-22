@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocking Forge — Legwear Design Preview / 丝袜设计快速预览</title>
+<meta name="description" content="Stocking Forge: structured legwear design Agent Skill. Browse 69 preset specs, preview length/colour/denier/pattern, and copy anime + photoreal prompts. One design, two renderings.">
+<style>
+:root{--bg:#14101c;--panel:#1e1830;--panel2:#261e3d;--ink:#f2ecff;--mut:#b3a6d6;--acc:#e879c6;--acc2:#8b7cf6;--line:#3a2f5c;--ok:#7ee2a8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#3b2566,transparent),var(--bg);color:var(--ink)}
+a{color:var(--acc)}header{max-width:1180px;margin:auto;padding:34px 18px 10px}
+h1{font-size:clamp(28px,5vw,44px);margin:0;background:linear-gradient(90deg,#fff,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:760px;line-height:1.6}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+code.cmd{background:#0d0a16;border:1px solid var(--line);padding:9px 13px;border-radius:10px;font-size:14px}
+button,.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--acc)}button.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:600}
+main{max-width:1180px;margin:auto;padding:10px 18px 40px;display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 12px;font-size:17px}
+input,select{width:100%;background:#0d0a16;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;margin:4px 0 10px;font-size:14px}
+label{font-size:12px;color:var(--mut)}
+#list{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.p{text-align:left;padding:9px 11px;border-radius:10px}
+.p b{display:block;font-size:14px}.p span{font-size:12px;color:var(--mut)}
+.p.on{border-color:var(--acc);background:#33204d}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+#stage{background:linear-gradient(180deg,#241b3d,#171126);border-radius:14px;padding:10px;text-align:center}
+.note{font-size:12px;color:var(--mut);line-height:1.5}
+pre{white-space:pre-wrap;word-break:break-word;background:#0d0a16;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:13px;line-height:1.55;max-height:190px;overflow:auto}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.ph b{font-size:14px}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.gal{max-width:1180px;margin:auto;padding:0 18px 30px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pair .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair img{width:100%;border-radius:9px;display:block}
+.pair figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+footer{max-width:1180px;margin:auto;padding:10px 18px 44px;color:var(--mut);font-size:13px;line-height:1.7}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ok);color:#10241a;padding:9px 18px;border-radius:99px;font-weight:600;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}.cnt{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar" style="justify-content:space-between;margin:0">
+    <h1>Stocking Forge</h1>
+    <button id="lang">EN / 中文</button>
+  </div>
+  <p class="sub" data-i="tagline">一个设计，两种渲染：结构化丝袜/腿部服饰设计 Skill。选预设或调 10 轴参数，实时预览长度、颜色、厚度与图案，并一键复制动漫与写真双轨提示词。</p>
+  <div class="bar">
+    <code class="cmd">npx skills add ZHLiYang/stocking-forge</code>
+    <button class="pri" data-copy="npx skills add ZHLiYang/stocking-forge" data-i="copyInstall">复制安装命令</button>
+    <a class="btn" href="https://github.com/ZHLiYang/stocking-forge">GitHub</a>
+    <a class="btn" href="https://github.com/ZHLiYang/stocking-forge/stargazers">★ Star</a>
+  </div>
+  <p class="cnt"><span data-i="dataNote">内嵌预设数据</span>: 69 · 2026-12-22</p>
+</header>
+<main>
+  <section class="card">
+    <h2 data-i="browse">预设浏览器</h2>
+    <input id="q" type="search" placeholder="搜索 id / English / 中文…">
+    <label data-i="fType">类型</label><select id="fType"></select>
+    <label data-i="fColour">颜色</label><select id="fColour"></select>
+    <label data-i="fPattern">图案</label><select id="fPattern"></select>
+    <p class="cnt" id="cnt"></p>
+    <div id="list"></div>
+  </section>
+  <section class="card">
+    <h2 id="curName">—</h2>
+    <div class="grid">
+      <div>
+        <div id="stage"></div>
+        <p class="note" data-i="schematic">示意预览（SVG 按参数绘制），非 AI 生成图；实际渲染效果取决于所用模型。预设均为规格说明，tested 证据以仓库记录为准。</p>
+        <div class="bar"><button id="rand" class="pri" data-i="random">🎲 随机预设</button>
+        <button id="copySpec" data-i="copySpec">复制规格 JSON</button></div>
+      </div>
+      <div>
+        <div class="ph"><b data-i="anime">动漫轨提示词（tags）</b><button data-copyel="animeOut" data-i="copy">复制</button></div>
+        <pre id="animeOut"></pre>
+        <p class="note" id="animeNeg"></p>
+        <div class="ph"><b data-i="photo">写真轨提示词（自然语言）</b><button data-copyel="photoOut" data-i="copy">复制</button></div>
+        <pre id="photoOut"></pre>
+        <p class="note" id="photoNeg"></p>
+      </div>
+    </div>
+    <h2 style="margin-top:20px" data-i="custom">自定义 10 轴参数</h2>
+    <div class="axes" id="axes"></div>
+  </section>
+</main>
+<section class="gal">
+  <h2 data-i="gallery">画廊：一个设计，两种渲染</h2>
+  <div class="pairs" id="pairs"></div>
+</section>
+<footer>
+  <p data-i="boundary">内容边界：原创成年角色（18+）的时尚/服装设计工具；不含露骨内容，不使用真人肖像或版权角色。</p>
+  <p>License: code &amp; skill text <a href="https://github.com/ZHLiYang/stocking-forge/blob/main/LICENSE">MIT</a> · preset data &amp; gallery <a href="https://github.com/ZHLiYang/stocking-forge/blob/main/LICENSE-DATA.md">CC BY 4.0</a> ·
+  <a href="https://github.com/ZHLiYang/stocking-forge/blob/main/docs/faq.md">FAQ</a> ·
+  <a href="https://github.com/ZHLiYang/stocking-forge/discussions/1" data-i="challenge">首期挑战</a> ·
+  <a href="https://github.com/ZHLiYang/stocking-forge/blob/main/docs/preset-catalog.md" data-i="catalog">预设目录</a></p>
+</footer>
+<div class="toast" id="toast">Copied ✓</div>
+<script>
+"use strict";
+const PRESETS=[{"author": "maintainer", "id": "black-sheer-lace-thighhigh", "name_en": "Black sheer lace-top thigh-highs", "name_zh": "黑色透肤蕾丝边过膝袜", "spec": {"colour": "black, cool undertone", "denier": 15, "fastening": "stay-up silicone band", "length": "mid-thigh", "material": "matte nylon", "pattern": "solid", "seam": "none", "toe_heel": "sheer toe", "trim": "floral lace top band", "type": "thigh-highs"}, "tested": []}, {"author": "maintainer", "id": "white-opaque-ribbed-overknee", "name_en": "White opaque ribbed over-knee socks", "name_zh": "白色不透罗纹过膝袜", "spec": {"colour": "warm white", "denier": 110, "fastening": "none", "length": "over-knee", "material": "ribbed cotton knit", "pattern": "vertical rib", "seam": "none", "toe_heel": "reinforced toe", "trim": "plain elastic band", "type": "thigh-highs"}, "tested": []}, {"author": "maintainer", "id": "nude-ultra-sheer-pantyhose", "name_en": "Nude ultra-sheer pantyhose", "name_zh": "肤色极透连裤袜", "spec": {"colour": "nude, matched to skin tone", "denier": 5, "fastening": "none", "length": "full-leg", "material": "matte nylon", "pattern": "solid", "seam": "none", "toe_heel": "sheer toe", "trim": "none", "type": "pantyhose"}, "tested": []}, {"author": "maintainer", "id": "diamond-fishnet-tights", "name_en": "Medium diamond fishnet tights", "name_zh": "中号菱形网袜", "spec": {"colour": "black", "denier": 30, "fastening": "none", "length": "full-leg", "material": "mesh", "pattern": "medium diamond fishnet", "seam": "none", "toe_heel": "reinforced toe", "trim": "plain waistband", "type": "fishnet tights"}, "tested": []}, {"author": "maintainer", "id": "back-seam-cuban-heel", "name_en": "Back-seam stockings with Cuban heel", "name_zh": "后竖线古巴跟复古袜", "spec": {"colour": "black", "denier": 15, "fastening": "garter straps", "length": "mid-thigh", "material": "matte nylon", "pattern": "solid", "seam": "back seam", "toe_heel": "Cuban heel", "trim": "plain band", "type": "garter stockings"}, "tested": []}, {"author": "maintainer", "id": "gradient-sunset-thighhigh", "name_en": "Sunset gradient thigh-highs", "name_zh": "落日渐变过膝袜", "spec": {"colour": "gradient, deep violet at top to warm orange at ankle", "denier": 60, "fastening": "stay-up silicone band", "length": "mid-thigh", "material": "matte nylon", "pattern": "gradient", "seam": "none", "toe_heel": "reinforced toe", "trim": "plain band", "type": "thigh-highs"}, "tested": []}, {"id": "coffee-sheer-glossy-pantyhose", "name_en": "Coffee sheer glossy pantyhose", "name_zh": "咖啡色透肤油亮连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 15, "material": "glossy nylon", "colour": "coffee brown, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "grey-opaque-matte-pantyhose", "name_en": "Charcoal grey opaque matte pantyhose", "name_zh": "炭灰色不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 110, "material": "matte nylon", "colour": "charcoal grey", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "burgundy-semi-sheer-velvet-pantyhose", "name_en": "Burgundy semi-sheer velvet-touch pantyhose", "name_zh": "酒红色半透天鹅绒感连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 30, "material": "velvet-touch nylon", "colour": "burgundy, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "polka-dot-sheer-pantyhose", "name_en": "Polka-dot sheer pantyhose", "name_zh": "波点透肤连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "sheer black with white dots", "pattern": "polka dot", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "floral-print-sheer-pantyhose", "name_en": "Floral-print sheer pantyhose", "name_zh": "花卉印花透肤连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "nude base with muted rose floral print", "pattern": "floral print", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "navy-striped-thighhigh", "name_en": "Navy striped thigh-highs", "name_zh": "藏青色条纹过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 60, "material": "cotton knit", "colour": "navy with white top stripes", "pattern": "horizontal stripe", "trim": "ribbed elastic band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "pink-lace-ribbon-thighhigh", "name_en": "Pastel pink lace-ribbon thigh-highs", "name_zh": "粉色蕾丝蝴蝶结过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 30, "material": "matte nylon", "colour": "pastel pink", "pattern": "solid", "trim": "lace top band with satin ribbon bow", "seam": "none", "toe_heel": "sheer toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "ivory-floral-lace-thighhigh", "name_en": "Ivory floral lace thigh-highs", "name_zh": "象牙白花卉蕾丝过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 40, "material": "floral lace", "colour": "ivory white", "pattern": "floral lace", "trim": "scalloped lace edge", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "emerald-velvet-thighhigh", "name_en": "Emerald velvet thigh-highs", "name_zh": "翡翠绿天鹅绒过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 90, "material": "velvet", "colour": "emerald green", "pattern": "solid", "trim": "plain velvet band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "lettering-side-thighhigh", "name_en": "Side-lettering thigh-highs", "name_zh": "侧边字母过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 50, "material": "matte nylon", "colour": "white with black lettering", "pattern": "vertical lettering along outer calf", "trim": "plain band", "seam": "side seam", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "mustard-ribbed-knee-socks", "name_en": "Mustard ribbed knee socks", "name_zh": "芥末黄罗纹中筒袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 100, "material": "ribbed cotton knit", "colour": "mustard yellow", "pattern": "vertical rib", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "argyle-knee-socks", "name_en": "Argyle knee socks", "name_zh": "菱格纹中筒袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 80, "material": "cotton knit", "colour": "cream, navy and burgundy", "pattern": "argyle", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "sheer-black-scallop-knee-highs", "name_en": "Sheer black scallop-edge knee-highs", "name_zh": "黑色透肤花边中筒袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 15, "material": "matte nylon", "colour": "black, cool undertone", "pattern": "solid", "trim": "scalloped lace edge", "seam": "none", "toe_heel": "sheer toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "white-lace-ankle-socks", "name_en": "White lace-frill ankle socks", "name_zh": "白色蕾丝花边短袜", "author": "maintainer", "spec": {"type": "ankle socks", "length": "ankle", "denier": 60, "material": "cotton knit with lace", "colour": "warm white", "pattern": "solid", "trim": "lace frill cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "pastel-striped-ankle-socks", "name_en": "Pastel striped ankle socks", "name_zh": "粉彩条纹短袜", "author": "maintainer", "spec": {"type": "ankle socks", "length": "ankle", "denier": 70, "material": "cotton knit", "colour": "pastel pink, mint and lavender stripes", "pattern": "horizontal stripe", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "blush-satin-bow-ankle-socks", "name_en": "Blush satin-bow ankle socks", "name_zh": "腮红粉缎面蝴蝶结短袜", "author": "maintainer", "spec": {"type": "ankle socks", "length": "ankle", "denier": 50, "material": "cotton knit with satin trim", "colour": "blush pink", "pattern": "solid", "trim": "satin ribbon bow at ankle", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "small-mesh-fishnet-thighhigh", "name_en": "Small-mesh fishnet thigh-highs", "name_zh": "小网眼过膝网袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 20, "material": "mesh", "colour": "black", "pattern": "small diamond fishnet", "trim": "lace top band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "nude-fishnet-pantyhose", "name_en": "Nude fishnet pantyhose", "name_zh": "肤色网袜连裤袜", "author": "maintainer", "spec": {"type": "fishnet tights", "length": "full-leg", "denier": 20, "material": "mesh", "colour": "nude, matched to skin tone", "pattern": "medium diamond fishnet", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "white-large-diamond-fishnet-tights", "name_en": "White large-diamond fishnet tights", "name_zh": "白色大菱形网袜", "author": "maintainer", "spec": {"type": "fishnet tights", "length": "full-leg", "denier": 30, "material": "mesh", "colour": "warm white", "pattern": "large diamond fishnet", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "ivory-satin-garter-stockings", "name_en": "Ivory satin-finish garter stockings", "name_zh": "象牙白缎面吊带袜", "author": "maintainer", "spec": {"type": "garter stockings", "length": "mid-thigh", "denier": 20, "material": "satin-finish nylon", "colour": "ivory white", "pattern": "solid", "trim": "floral lace top band", "seam": "none", "toe_heel": "sheer toe", "fastening": "garter straps"}, "tested": []}, {"id": "red-seam-garter-stockings", "name_en": "Nude garter stockings with red back seam", "name_zh": "肤色红后竖线吊带袜", "author": "maintainer", "spec": {"type": "garter stockings", "length": "mid-thigh", "denier": 15, "material": "matte nylon", "colour": "nude with red seam", "pattern": "solid", "trim": "plain band", "seam": "back seam", "toe_heel": "contrast heel", "fastening": "garter straps"}, "tested": []}, {"id": "cream-cable-knit-leg-warmers", "name_en": "Cream cable-knit leg warmers", "name_zh": "奶油色绞花针织袜套", "author": "maintainer", "spec": {"type": "leg warmers", "length": "calf", "denier": 200, "material": "cable-knit wool blend", "colour": "cream", "pattern": "cable knit", "trim": "ribbed cuff", "seam": "none", "toe_heel": "none (open foot)", "fastening": "none"}, "tested": []}, {"id": "grey-ribbed-leg-warmers", "name_en": "Heather grey ribbed leg warmers", "name_zh": "花灰色罗纹袜套", "author": "maintainer", "spec": {"type": "leg warmers", "length": "calf", "denier": 150, "material": "ribbed knit", "colour": "heather grey", "pattern": "vertical rib", "trim": "ribbed cuff", "seam": "none", "toe_heel": "none (open foot)", "fastening": "none"}, "tested": []}, {"id": "pastel-gradient-leg-warmers", "name_en": "Pastel gradient leg warmers", "name_zh": "粉彩渐变袜套", "author": "maintainer", "spec": {"type": "leg warmers", "length": "calf", "denier": 120, "material": "fluffy knit", "colour": "gradient, pastel pink to lavender", "pattern": "gradient", "trim": "ribbed cuff", "seam": "none", "toe_heel": "none (open foot)", "fastening": "none"}, "tested": []}, {"id": "black-floral-lace-pantyhose", "name_en": "Black floral lace pantyhose", "name_zh": "黑色花卉蕾丝连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 40, "material": "floral lace", "colour": "black", "pattern": "floral lace", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-white-striped-knee-socks", "name_en": "Black-and-white striped knee socks", "name_zh": "黑白条纹中筒袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 90, "material": "cotton knit", "colour": "black with white horizontal stripes", "pattern": "horizontal stripe", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "cream-cable-knit-thighhighs", "name_en": "Cream cable-knit over-knee socks", "name_zh": "奶油色绞花针织过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "over-knee", "denier": 110, "material": "cable-knit wool blend", "colour": "cream", "pattern": "cable knit", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "nude-sheer-thighhighs", "name_en": "Nude sheer thigh-highs", "name_zh": "肤色素面透肤过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 15, "material": "matte nylon", "colour": "nude, matched to skin tone", "pattern": "solid", "trim": "plain band", "seam": "none", "toe_heel": "sheer toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "red-opaque-pantyhose", "name_en": "Red opaque pantyhose", "name_zh": "红色不透连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 90, "material": "matte nylon", "colour": "red, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "navy-opaque-pantyhose", "name_en": "Navy opaque pantyhose", "name_zh": "藏青色不透连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 110, "material": "matte nylon", "colour": "navy", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "white-small-mesh-fishnet-thighhigh", "name_en": "White small-mesh fishnet thigh-highs", "name_zh": "白色小网眼过膝网袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 20, "material": "mesh", "colour": "warm white", "pattern": "small diamond fishnet", "trim": "lace top band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "black-velvet-thighhigh", "name_en": "Black velvet thigh-highs", "name_zh": "黑色天鹅绒过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 90, "material": "velvet", "colour": "black", "pattern": "solid", "trim": "plain velvet band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "pink-satin-garter-stockings", "name_en": "Pink satin-finish garter stockings", "name_zh": "粉色缎面吊带袜", "author": "maintainer", "spec": {"type": "garter stockings", "length": "mid-thigh", "denier": 20, "material": "satin-finish nylon", "colour": "pastel pink", "pattern": "solid", "trim": "floral lace top band", "seam": "none", "toe_heel": "sheer toe", "fastening": "garter straps"}, "tested": []}, {"id": "brown-ribbed-leg-warmers", "name_en": "Brown ribbed leg warmers", "name_zh": "棕色罗纹袜套", "author": "maintainer", "spec": {"type": "leg warmers", "length": "calf", "denier": 150, "material": "ribbed knit", "colour": "warm brown", "pattern": "vertical rib", "trim": "ribbed cuff", "seam": "none", "toe_heel": "none (open foot)", "fastening": "none"}, "tested": []}, {"id": "plum-sheer-matte-pantyhose", "name_en": "Plum sheer matte pantyhose", "name_zh": "梅子紫透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "plum, cool undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "chocolate-brown-opaque-matte-pantyhose", "name_en": "Chocolate brown opaque matte pantyhose", "name_zh": "巧克力棕不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "chocolate brown, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "lavender-opaque-matte-thighhighs", "name_en": "Lavender opaque matte thigh-highs", "name_zh": "薰衣草紫不透哑光过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "lavender, cool undertone", "pattern": "solid", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "olive-sheer-matte-pantyhose", "name_en": "Olive sheer matte pantyhose", "name_zh": "橄榄绿透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 15, "material": "matte nylon", "colour": "olive, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "sheer toe", "fastening": "none"}, "tested": []}, {"id": "cobalt-opaque-matte-pantyhose", "name_en": "Cobalt opaque matte pantyhose", "name_zh": "钴蓝不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "cobalt, cool undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-small-mesh-fishnet-knee-highs", "name_en": "Black small-mesh fishnet knee-highs", "name_zh": "黑色小网眼中筒网袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 20, "material": "mesh", "colour": "black", "pattern": "small diamond fishnet", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "charcoal-cable-knit-pantyhose", "name_en": "Charcoal cable-knit pantyhose", "name_zh": "炭灰色绞花针织连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 110, "material": "cable-knit wool blend", "colour": "charcoal", "pattern": "cable knit", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "burgundy-floral-lace-pantyhose", "name_en": "Burgundy floral lace pantyhose", "name_zh": "酒红色花卉蕾丝连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 40, "material": "floral lace", "colour": "burgundy, warm undertone", "pattern": "floral lace", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "charcoal-argyle-pantyhose", "name_en": "Charcoal argyle pantyhose", "name_zh": "炭灰菱格纹连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 60, "material": "matte nylon", "colour": "charcoal, cream and burgundy", "pattern": "argyle", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "violet-opaque-matte-thighhighs", "name_en": "Violet opaque matte thigh-highs", "name_zh": "紫罗兰色不透哑光过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "violet, cool undertone", "pattern": "solid", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "forest-green-opaque-matte-pantyhose", "name_en": "Forest green opaque matte pantyhose", "name_zh": "森林绿不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "forest, cool undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-mini-heart-sheer-pantyhose", "name_en": "Black mini-heart sheer pantyhose", "name_zh": "黑色迷你爱心透肤连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "black, cool undertone", "pattern": "mini heart", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "navy-plaid-matte-thighhighs", "name_en": "Navy plaid matte thigh-highs", "name_zh": "藏青格纹哑光过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "navy, burgundy and cream", "pattern": "plaid", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "black-tonal-star-sheer-pantyhose", "name_en": "Black tonal star-print sheer pantyhose", "name_zh": "黑色同色星星印花透肤连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 15, "material": "matte nylon", "colour": "black, cool undertone", "pattern": "tonal star print", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "pink-white-striped-thighhighs", "name_en": "Pink-and-white striped thigh-highs", "name_zh": "粉白横条纹过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "cotton knit", "colour": "pink with white stripes", "pattern": "horizontal stripe", "trim": "ribbed elastic band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "chocolate-mini-bow-sheer-pantyhose", "name_en": "Chocolate mini bow-print sheer pantyhose", "name_zh": "巧克力棕迷你蝴蝶结印花透肤连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "chocolate, warm undertone", "pattern": "mini bow print", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "cream-opaque-matte-pantyhose", "name_en": "Cream opaque matte pantyhose", "name_zh": "奶油色不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "cream, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "white-opaque-matte-thighhighs", "name_en": "White opaque matte thigh-highs", "name_zh": "白色不透哑光过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "white, cool undertone", "pattern": "solid", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "mustard-sheer-matte-pantyhose", "name_en": "Mustard sheer matte pantyhose", "name_zh": "芥末黄透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "mustard, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-opaque-matte-pantyhose", "name_en": "Black opaque matte pantyhose", "name_zh": "黑色不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "black, neutral undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-sheer-matte-pantyhose", "name_en": "Black sheer matte pantyhose", "name_zh": "黑色透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "black, neutral undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "burgundy-opaque-matte-pantyhose", "name_en": "Burgundy opaque matte pantyhose", "name_zh": "酒红色不透哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 80, "material": "matte nylon", "colour": "burgundy, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-opaque-matte-thighhighs", "name_en": "Black opaque matte thigh-highs", "name_zh": "黑色不透哑光过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "black, neutral undertone", "pattern": "solid", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "black-white-striped-thighhighs", "name_en": "Black-and-white striped thigh-highs", "name_zh": "黑白横条纹过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "cotton knit", "colour": "black with white stripes", "pattern": "horizontal stripe", "trim": "ribbed elastic band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "grey-sheer-matte-pantyhose", "name_en": "Grey sheer matte pantyhose", "name_zh": "灰色透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "grey, cool undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "blue-white-striped-thighhighs", "name_en": "Blue-and-white striped thigh-highs", "name_zh": "蓝白横条纹过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "cotton knit", "colour": "blue with white stripes", "pattern": "horizontal stripe", "trim": "ribbed elastic band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}, {"id": "cream-ribbed-knee-socks", "name_en": "Cream ribbed knee socks", "name_zh": "奶油色罗纹中筒袜", "author": "maintainer", "spec": {"type": "knee-highs", "length": "below-knee", "denier": 100, "material": "ribbed cotton knit", "colour": "cream, warm undertone", "pattern": "vertical rib", "trim": "ribbed cuff", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "chocolate-sheer-matte-pantyhose", "name_en": "Chocolate sheer matte pantyhose", "name_zh": "巧克力棕透肤哑光连裤袜", "author": "maintainer", "spec": {"type": "pantyhose", "length": "full-leg", "denier": 20, "material": "matte nylon", "colour": "chocolate brown, warm undertone", "pattern": "solid", "trim": "plain waistband", "seam": "none", "toe_heel": "reinforced toe", "fastening": "none"}, "tested": []}, {"id": "black-white-checkered-thighhighs", "name_en": "Black-and-white checkered thigh-highs", "name_zh": "黑白棋盘格过膝袜", "author": "maintainer", "spec": {"type": "thigh-highs", "length": "mid-thigh", "denier": 80, "material": "matte nylon", "colour": "black and white", "pattern": "checkered", "trim": "plain band", "seam": "none", "toe_heel": "reinforced toe", "fastening": "stay-up silicone band"}, "tested": []}];
+const I18N={
+zh:{tagline:"一个设计，两种渲染：结构化丝袜/腿部服饰设计 Skill。选预设或调 10 轴参数，实时预览长度、颜色、厚度与图案，并一键复制动漫与写真双轨提示词。",copyInstall:"复制安装命令",dataNote:"内嵌预设数据",browse:"预设浏览器",fType:"类型",fColour:"颜色关键词",fPattern:"图案",schematic:"示意预览（SVG 按参数绘制），非 AI 生成图；实际渲染效果取决于所用模型。预设均为规格说明，tested 证据以仓库记录为准。",random:"🎲 随机预设",copySpec:"复制规格 JSON",anime:"动漫轨提示词（tags）",photo:"写真轨提示词（自然语言）",copy:"复制",custom:"自定义 10 轴参数",gallery:"画廊：一个设计，两种渲染",boundary:"内容边界：原创成年角色（18+）的时尚/服装设计工具；不含露骨内容，不使用真人肖像或版权角色。",challenge:"首期挑战",catalog:"预设目录",all:"全部",shown:"个预设",neg:"负面：",customName:"自定义设计"},
+en:{tagline:"One design, two renderings: a structured legwear-design Agent Skill. Pick a preset or tweak the 10-axis spec, preview length / colour / denier / pattern live, and copy anime + photoreal prompts.",copyInstall:"Copy install command",dataNote:"Embedded preset data",browse:"Preset browser",fType:"Type",fColour:"Colour keyword",fPattern:"Pattern",schematic:"Schematic preview (SVG drawn from the spec), not an AI-generated image; actual rendering depends on your model. Presets are specs; tested evidence lives in the repo.",random:"🎲 Random preset",copySpec:"Copy spec JSON",anime:"Anime track (tags)",photo:"Photoreal track (natural language)",copy:"Copy",custom:"Customize the 10 axes",gallery:"Gallery: one design, two renderings",boundary:"Boundary: fashion / costume-design tool for original adult characters (18+); no explicit content, no real-person likeness, no copyrighted characters.",challenge:"Challenge #1",catalog:"Preset catalog",all:"All",shown:"presets",neg:"Negative: ",customName:"Custom design"}};
+let lang="zh", cur=null, spec=null;
+const $=id=>document.getElementById(id);
+const AXES=["type","length","denier","material","colour","pattern","trim","seam","toe_heel","fastening"];
+const distinct=k=>[...new Set(PRESETS.map(p=>String(p.spec[k])))].sort();
+/* ---------- prompt adapter (JS port of scripts/build_prompt.py) ---------- */
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+const has=(v,...ks)=>ks.some(k=>String(v).toLowerCase().includes(k));
+const isGlossy=s=>has(s.material,"glossy","oil-shine","shiny","sheen")||(has(s.material,"satin")&&!has(s.material,"trim"));
+const TYPE_TAGS={"thigh-highs":["thighhighs"],"pantyhose":["pantyhose"],"knee-highs":["kneehighs"],"ankle socks":["socks","ankle_socks"],"fishnet tights":["fishnet_legwear","pantyhose"],"garter stockings":["thighhighs","garter_straps"],"leg warmers":["leg_warmers"]};
+const PATTERN_TAGS=[[["fishnet","diamond mesh","net"],["fishnet_legwear"]],[["polka dot","dots"],["polka_dot_legwear"]],[["argyle"],["argyle_legwear"]],[["horizontal stripe"],["striped_legwear","horizontal_stripes"]],[["stripe"],["striped_legwear"]],[["checkered","checkerboard"],["checkered_legwear","two-tone_legwear"]],[["plaid"],["plaid_legwear"]],[["floral print"],["floral_print_legwear"]],[["floral lace"],["floral_lace_legwear"]],[["floral"],["floral_print_legwear"]],[["lace"],["lace_legwear"]],[["gradient"],["gradient_legwear","multicolored_legwear"]],[["rib"],["ribbed_legwear"]],[["lettering","text"],["text_print_legwear"]],[["heart"],["heart_print_legwear"]],[["star"],["star_print_legwear"]],[["bow"],["bow_print_legwear"]],[["cable"],["cable_knit_legwear"]],[["solid","plain","none"],[]]];
+const TRIM_TAGS=[[["floral lace","lace"],["lace-trimmed_legwear","lace_top"]],[["scalloped"],["scalloped_edge"]],[["ribbon bow","bow"],["bow","ribbon"]],[["frill","ruffle"],["frilled_legwear","frills"]],[["band","waistband","none"],[]]];
+const MAT_TAGS=[[["glossy","shiny"],["shiny_legwear"]],[["satin trim"],["satin_bow"]],[["satin"],["shiny_legwear","satin"]],[["velvet"],["velvet_legwear"]],[["ribbed"],["ribbed_legwear"]],[["cotton","knit","wool"],["knit_legwear"]],[["lace"],["lace_legwear"]],[["mesh","net"],["fishnet_legwear"]],[["matte","nylon"],[]]];
+const SEAM_TAGS=[[["back seam"],["seamed_legwear","back_seam"]],[["side seam"],["seamed_legwear","side_seam"]],[["seam"],["seamed_legwear"]],[["none","seamless"],[]]];
+const FAST_TAGS=[[["garter"],["garter_straps"]],[["silicone","stay-up"],["stay-up_legwear"]],[["none"],[]]];
+const TOE_TAGS=[[["cuban heel"],["cuban_heel"]],[["contrast"],["contrast_heel"]],[["reinforced toe"],["reinforced_toe"]],[["sheer toe","none"],[]]];
+function mapped(v,table){const t=String(v).toLowerCase();for(const[ks,tags]of table)if(ks.some(k=>t.includes(k)))return tags.slice();return slug(t)?[slug(t)+"_legwear"]:[]}
+const COLOUR_WORDS=["burgundy","lavender","charcoal","chocolate","crimson","scarlet","violet","purple","orange","yellow","silver","golden","cream","beige","brown","green","black","white","pink","blue","navy","teal","mint","grey","gray","nude","wine","gold","red","rose"];
+function coloursIn(text){const hits=[];for(const c of COLOUR_WORDS){const m=text.match(new RegExp("\\b"+c+"\\b"));if(m)hits.push([m.index,c])}const out=[];for(const[,c]of hits.sort((a,b)=>a[0]-b[0]))if(!out.includes(c))out.push(c);return out}
+function colourTags(colour,pattern){const t=String(colour).toLowerCase(),tags=[];
+ if(has(t,"gradient","ombre"))tags.push("gradient_legwear","multicolored_legwear");
+ const i=t.indexOf(" with ");
+ if(i>=0){const prim=coloursIn(t.slice(0,i)),acc=coloursIn(t.slice(i+6));
+  const noun=has(t.slice(i),"lettering")?"lettering":has(t.slice(i),"stripe")?"stripes":has(t.slice(i),"dot")?"polka_dots":has(t.slice(i),"seam")?"seam":has(t.slice(i),"floral")?"floral_print":"accent";
+  if(prim.length)tags.push(prim[0]+"_legwear");
+  for(const a of acc)if(!prim.length||a!==prim[0])tags.push(a+"_"+noun);
+  return tags}
+ const found=coloursIn(t),multi=has(t,"gradient","stripe")||has(pattern,"argyle","checkered","plaid")||(t.split(",").length>1&&found.length>2);
+ for(const c of found.slice(0,multi?3:1))tags.push(c+"_legwear");
+ if(!tags.length&&slug(t))tags.push(slug(t.split(",")[0])+"_legwear");
+ return tags}
+function denierTags(d){return d<=8?["sheer_legwear","see-through_legwear"]:d<=20?["sheer_legwear"]:d<=40?["semi-sheer_legwear"]:d<=79?["semi-opaque_legwear"]:["opaque_legwear"]}
+function animePrompt(s){let tags=["masterpiece","best_quality","anime_illustration","original_character","adult_woman"];
+ tags.push(...(TYPE_TAGS[String(s.type).toLowerCase()]||[slug(s.type)]));
+ tags.push(...colourTags(s.colour,s.pattern));
+ if(String(s.type).toLowerCase()!=="leg warmers")tags.push(...denierTags(+s.denier));
+ tags.push(...mapped(s.pattern,PATTERN_TAGS),...mapped(s.trim,TRIM_TAGS),...mapped(s.material,MAT_TAGS),...mapped(s.seam,SEAM_TAGS),...mapped(s.fastening,FAST_TAGS),...mapped(s.toe_heel,TOE_TAGS));
+ if(s.length==="over-knee")tags.push("over-knee_legwear");
+ if(["over-knee","mid-thigh"].includes(s.length))tags.push("skindentation","matching_trim_height");
+ tags.push("symmetrical","full_body","simple_background");
+ tags=[...new Set(tags.filter(Boolean))];
+ const neg=["extra_legs","fused_legs","asymmetric_trim","pattern_melting_into_skin","lowres","bad_anatomy"];
+ if(has(s.material,"matte")||!isGlossy(s))neg.push("glossy","latex_shine","plastic_shine");else neg.push("latex","vinyl");
+ if(String(s.type).toLowerCase()!=="leg warmers"){if(+s.denier<=20)neg.push("opaque_legwear");if(+s.denier>=80)neg.push("see-through_legwear")}
+ return[tags.join(", "),neg.join(", ")]}
+function denierPhrase(d){return d<=8?d+"-denier ultra-sheer fabric, barely there, skin clearly visible through it with only a whisper of tint":d<=20?d+"-denier sheer fabric, skin tone softly visible through the nylon":d<=40?d+"-denier semi-sheer fabric, skin tone muted but still visible underneath":d<=79?d+"-denier semi-opaque fabric, mostly covering with a hint of skin showing at curves":d+"-denier opaque fabric, full even coverage, no skin showing through"}
+function finishPhrase(s){const m=String(s.material).toLowerCase();
+ if(isGlossy(s)){const where=["mid-thigh","over-knee","full-leg","below-knee"].includes(s.length)?"along the shin":"across the fabric";return "glossy oil-shine finish with a smooth sheen highlight running "+where+", like polished silk, not latex"}
+ if(m.includes("velvet"))return "soft velvet finish that absorbs light, deep even colour";
+ if(m.includes("cable"))return "chunky cable-knit texture with raised braided cables";
+ if(m.includes("fluffy"))return "soft fluffy knit texture with a gentle halo of fibres";
+ if(m.includes("ribbed"))return "soft knit texture with fine vertical ribs catching the light";
+ if(has(m,"cotton","knit","wool"))return "soft cotton-knit texture"+(m.includes("satin trim")?" with a subtle satin sheen on the trim only":"")+(m.includes("lace")?" with a delicate lace cuff":"");
+ if(m.includes("lace"))return "intricate lace texture with clean, crisp motif edges";
+ if(has(m,"mesh","net"))return "open mesh texture with crisp, even netting";
+ return "matte finish, no plastic shine, colour stays deep and even"}
+function patternPhrase(s){const p=String(s.pattern).toLowerCase();
+ if(has(p,"fishnet","diamond"))return "even diamond fishnet mesh, "+(p.includes("small")?"small ~4mm":p.includes("large")?"large ~15mm":"medium ~8mm")+" diamonds, pattern following the curve of the leg without distortion";
+ if(p.includes("polka"))return "evenly spaced polka dots, consistent dot size from thigh to ankle";
+ if(p.includes("horizontal stripe"))return "horizontal stripes encircling the leg, evenly spaced, stripes staying level around the leg";
+ if(p.includes("stripe"))return "even stripes following the shape of the leg";
+ if(has(p,"checkered","checkerboard"))return "crisp black-and-white checkerboard squares, even grid following the leg's curve, pattern scale consistent down the leg";
+ if(p.includes("argyle"))return "crisp argyle diamonds, pattern scale consistent down the leg";
+ if(p.includes("gradient")||String(s.colour).toLowerCase().includes("gradient"))return "smooth colour gradient with no banding or hard edge";
+ if(p.includes("cable"))return "raised cable-knit braids running down the leg";
+ if(p.includes("rib"))return "fine vertical ribbing running the full length of the leg";
+ if(p.includes("floral print"))return "printed floral motif repeating evenly, flat print on the fabric surface, not lace";
+ if(p.includes("lace"))return "floral lace motif repeating evenly, edges sharp against the skin";
+ if(p.includes("floral"))return "printed floral motif repeating evenly, flat print on the fabric";
+ if(has(p,"lettering","text"))return "crisp printed lettering, letters undistorted and legible";
+ if(["solid","plain","none"].includes(p))return "solid even colour with no mottling or patchiness";
+ return s.pattern+" pattern, evenly scaled and following the leg's curve"}
+function photoPrompt(s){const warm=String(s.type).toLowerCase()==="leg warmers";
+ const parts=["Fashion photograph of an adult model wearing "+s.colour+" "+s.type+" ("+s.length+" length)"];
+ if(!warm)parts.push(denierPhrase(+s.denier));
+ parts.push(finishPhrase(s),patternPhrase(s));
+ const trim=String(s.trim).trim(),tl=trim.toLowerCase();
+ if(trim&&tl!=="none"){parts.push(tl.includes("waistband")?trim+" sitting flat and smooth at the waist":["mid-thigh","over-knee"].includes(s.length)?trim+" with a clean edge and a slight indentation where the band meets the leg":s.length==="ankle"?trim+" sitting neatly at the ankle":warm?trim+" holding gently around the calf":trim+" with a clean, even edge")}
+ const seam=String(s.seam).trim().toLowerCase();
+ if(seam&&seam!=="none")parts.push(seam.includes("side")?"a straight side seam running along the outer side of the leg":seam.includes("back")?"a straight back seam running down the back of the leg, perfectly centred":"a straight "+s.seam+" following the line of the leg");
+ if(String(s.fastening).toLowerCase()!=="none")parts.push("held by "+s.fastening);
+ const toe=String(s.toe_heel).trim();
+ if(toe.toLowerCase().startsWith("none")){if(toe.toLowerCase().includes("open foot"))parts.push("open-foot design with no toe or heel section")}
+ else parts.push(toe);
+ const m=String(s.material).toLowerCase();
+ const tex=has(m,"mesh","net")?"crisp, even netting under gentle tension":has(m,"knit","cotton","wool","fluffy")?"soft, even knit texture":m.includes("lace")?"delicate lace texture with clean edges":"fine, even knit texture";
+ parts.push(tex+"; soft window light; 85mm lens; full-length framing; plain studio background");
+ const neg=["warped pattern","extra toes","distorted feet","uneven colour","torn fabric"];
+ if(isGlossy(s))neg.push("latex","vinyl","dull matte fabric");else neg.push("latex","vinyl","plastic shine");
+ if(!warm){if(+s.denier<=20)neg.push("opaque fabric, bare-leg look");if(+s.denier>=80)neg.push("see-through fabric")}
+ return[parts.join("; ")+".",neg.join(", ")]}
+/* ---------- SVG schematic preview ---------- */
+const HEX={black:"#1b1b22",white:"#f7f4ee",cream:"#f0e3c8",ivory:"#f5efe0",nude:"#e3bda3",burgundy:"#6e1423",wine:"#722f37",red:"#c0392b",scarlet:"#d33a2c",crimson:"#a4123f",pink:"#f2a7c3",rose:"#d98aa6",lavender:"#b9a7e6",violet:"#7d4fc9",purple:"#7b4ba8",plum:"#6b2d5b",navy:"#22335e",blue:"#3a6fd8",cobalt:"#2456c8",teal:"#1f8a8a",mint:"#a8e0c0",green:"#2e7d4f",emerald:"#0f7a5c",olive:"#6b7a3a",forest:"#1f4d33",mustard:"#d9a521",yellow:"#f0c93e",orange:"#e67e22",brown:"#6b4226",chocolate:"#4e2e1e",coffee:"#5a3a26",grey:"#8a8f98",gray:"#8a8f98",charcoal:"#3a3d44",silver:"#c9ccd4",gold:"#c9a227",golden:"#c9a227",beige:"#d9c7a7"};
+function specColours(s){const t=String(s.colour).toLowerCase();let cs=coloursIn(t).map(c=>HEX[c]||"#888");
+ if(t.includes("pastel pink"))cs[0]="#f6c6da"; if(t.includes("blush"))cs[0]="#eec3cd";
+ if(t.includes("heather"))cs[0]="#9aa0a8"; if(t.includes("warm white"))cs[0]="#faf3e6";
+ return cs.length?cs:["#444"]}
+function patternDef(s,id){const p=String(s.pattern).toLowerCase(),cs=specColours(s),a=cs[0],b=cs[1]||(a==="#f7f4ee"?"#1b1b22":"#f7f4ee");
+ const base='<rect width="60" height="60" fill="'+a+'"/>';
+ const wrap=(w,h,inner)=>'<pattern id="'+id+'" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse">'+inner+"</pattern>";
+ if(p.includes("fishnet")||p.includes("diamond mesh")){const d=p.includes("small")?10:p.includes("large")?26:17;
+  return wrap(d,d,'<path d="M0 '+d/2+' L'+d/2+' 0 L'+d+' '+d/2+' L'+d/2+' '+d+' Z" fill="none" stroke="'+a+'" stroke-width="1.6"/>')}
+ if(p.includes("horizontal stripe")||p.includes("stripe"))return wrap(10,22,base+'<rect y="11" width="10" height="11" fill="'+b+'"/>');
+ if(p.includes("checkered"))return wrap(24,24,base+'<rect width="12" height="12" fill="'+b+'"/><rect x="12" y="12" width="12" height="12" fill="'+b+'"/>');
+ if(p.includes("plaid"))return wrap(36,36,base+'<rect width="12" height="36" fill="'+b+'" opacity=".55"/><rect width="36" height="12" fill="'+b+'" opacity=".55"/>');
+ if(p.includes("argyle"))return wrap(36,44,base+'<path d="M18 2 L34 22 L18 42 L2 22Z" fill="'+b+'" opacity=".8"/><path d="M0 0 L36 44 M36 0 L0 44" stroke="'+(cs[2]||"#fff")+'" stroke-width="1" stroke-dasharray="3 3"/>');
+ if(p.includes("polka"))return wrap(26,26,base+'<circle cx="7" cy="7" r="3.4" fill="'+b+'"/><circle cx="20" cy="20" r="3.4" fill="'+b+'"/>');
+ if(p.includes("heart"))return wrap(30,30,base+'<path d="M15 22 C6 15 8 6 15 10 C22 6 24 15 15 22Z" fill="'+b+'" opacity=".85"/>');
+ if(p.includes("star"))return wrap(30,30,base+'<path d="M15 5 L18 12 L25 12 L19.5 16.5 L21.5 24 L15 19.5 L8.5 24 L10.5 16.5 L5 12 L12 12Z" fill="'+b+'" opacity=".8"/>');
+ if(p.includes("bow"))return wrap(34,28,base+'<path d="M17 14 L5 7 L5 21Z M17 14 L29 7 L29 21Z" fill="'+b+'" opacity=".85"/><circle cx="17" cy="14" r="2.6" fill="'+b+'"/>');
+ if(p.includes("floral")||p.includes("lace"))return wrap(30,30,base+'<g fill="'+b+'" opacity=".75"><circle cx="15" cy="8" r="4"/><circle cx="22" cy="15" r="4"/><circle cx="15" cy="22" r="4"/><circle cx="8" cy="15" r="4"/></g><circle cx="15" cy="15" r="2.6" fill="'+a+'"/>');
+ if(p.includes("rib")||p.includes("cable"))return wrap(9,10,base+'<rect width="3.5" height="10" fill="#000" opacity=".16"/><rect x="5" width="1.6" height="10" fill="#fff" opacity=".18"/>');
+ if(p.includes("lettering"))return wrap(16,44,base+'<text x="8" y="30" font-size="13" fill="'+b+'" text-anchor="middle" font-family="sans-serif">SF</text>');
+ return wrap(10,10,base)}
+const TOPY={"full-leg":26,"mid-thigh":104,"over-knee":196,"below-knee":248,"calf":286,"ankle":392};
+function legPath(cx){const w=44;
+ return "M"+(cx-w)+" 18 C"+(cx-w-4)+" 120 "+(cx-30)+" 210 "+(cx-25)+" 300 C"+(cx-22)+" 360 "+(cx-20)+" 404 "+(cx-19)+" 428 L"+(cx-19)+" 448 Q"+(cx-19)+" 462 "+(cx-2)+" 462 L"+(cx+34)+" 462 Q"+(cx+46)+" 462 "+(cx+44)+" 450 Q"+(cx+42)+" 436 "+(cx+24)+" 430 C"+(cx+22)+" 380 "+(cx+26)+" 300 "+(cx+30)+" 214 C"+(cx+36)+" 120 "+(cx+w+2)+" 60 "+(cx+w)+" 18 Z"}
+function renderSVG(s){const cs=specColours(s),top=TOPY[s.length]??104;
+ const warm=String(s.type).toLowerCase()==="leg warmers";
+ const op=warm?1:Math.min(.98,.22+ (+s.denier)/110*.78);
+ const grad=String(s.colour).toLowerCase().includes("gradient")||String(s.pattern).toLowerCase().includes("gradient");
+ const fill=grad?"url(#grad)":"url(#pat)";
+ let defs=patternDef(s,"pat");
+ if(grad)defs+='<linearGradient id="grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+cs[0]+'"/><stop offset="1" stop-color="'+(cs[1]||cs[0])+'"/></linearGradient>';
+ let legs="";
+ for(const cx of[86,214]){const id="clip"+cx;
+  defs+='<clipPath id="'+id+'"><path d="'+legPath(cx)+'"/></clipPath>';
+  legs+='<path d="'+legPath(cx)+'" fill="#e8bfa4"/>';
+  legs+='<g clip-path="url(#'+id+')"><rect x="'+(cx-60)+'" y="'+top+'" width="130" height="'+(470-top)+'" fill="'+fill+'" opacity="'+op+'"/>';
+  if(isGlossy(s))legs+='<rect x="'+(cx-16)+'" y="'+top+'" width="9" height="'+(462-top)+'" fill="#fff" opacity=".28"/>';
+  if(String(s.seam).toLowerCase().includes("seam")&&String(s.seam).toLowerCase()!=="none")
+    legs+='<line x1="'+cx+'" y1="'+(top+8)+'" x2="'+cx+'" y2="446" stroke="'+(cs[1]||"#c0392b")+'" stroke-width="2.4" stroke-dasharray="1 0"/>';
+  if(has(s.toe_heel,"contrast","cuban"))legs+='<rect x="'+(cx-24)+'" y="428" width="76" height="38" fill="'+(cs[1]||"#333")+'" opacity="'+op+'"/>';
+  /* trim band */
+  const tr=String(s.trim).toLowerCase();
+  if(tr!=="none"){legs+='<rect x="'+(cx-60)+'" y="'+top+'" width="130" height="'+(tr.includes("lace")?20:13)+'" fill="'+cs[0]+'" opacity="'+Math.min(1,op+.15)+'"/>';
+   if(tr.includes("lace")||tr.includes("scallop")||tr.includes("frill")){for(let x=cx-44;x<cx+46;x+=11)legs+='<circle cx="'+x+'" cy="'+(top+20)+'" r="5.5" fill="'+cs[0]+'" opacity="'+Math.min(1,op+.15)+'"/>'}
+   if(tr.includes("ribbed"))for(let x=cx-44;x<cx+46;x+=6)legs+='<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+(top+13)+'" stroke="#000" opacity=".18"/>';
+   if(tr.includes("bow"))legs+='<g fill="'+(cs[1]||"#d98aa6")+'"><path d="M'+cx+" "+(top+8)+" l-13 -7 v14Z M"+cx+" "+(top+8)+" l13 -7 v14Z\"/><circle cx=\""+cx+'" cy="'+(top+8)+'" r="3"/></g>'}
+  legs+="</g>";
+  legs+='<path d="'+legPath(cx)+'" fill="none" stroke="#00000033" stroke-width="1.4"/>';
+  if(String(s.fastening).toLowerCase().includes("garter"))
+    legs+='<line x1="'+(cx-14)+'" y1="14" x2="'+(cx-14)+'" y2="'+top+'" stroke="#2b2b33" stroke-width="4"/><line x1="'+(cx+16)+'" y1="14" x2="'+(cx+16)+'" y2="'+top+'" stroke="#2b2b33" stroke-width="4"/>'}
+ return '<svg viewBox="0 0 300 478" width="100%" style="max-width:290px" role="img" aria-label="schematic legwear preview"><defs>'+defs+"</defs>"+legs+"</svg>"}
+/* ---------- UI ---------- */
+function toast(){$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1300)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(toast,()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast()}catch(e){}ta.remove()}
+function fillSelect(el,vals,all){el.innerHTML=(all?'<option value="">'+I18N[lang].all+"</option>":"")+vals.map(v=>'<option value="'+v+'">'+v+"</option>").join("")}
+function filtered(){const q=$("q").value.trim().toLowerCase(),t=$("fType").value,c=$("fColour").value,p=$("fPattern").value;
+ return PRESETS.filter(x=>(!q||x.id.includes(q)||x.name_en.toLowerCase().includes(q)||x.name_zh.includes(q))&&(!t||x.spec.type===t)&&(!c||x.spec.colour.toLowerCase().includes(c))&&(!p||x.spec.pattern===p))}
+function renderList(){const rows=filtered();$("cnt").textContent=rows.length+" / "+PRESETS.length+" "+I18N[lang].shown;
+ $("list").innerHTML=rows.map(x=>'<button class="p'+(cur&&cur.id===x.id?" on":"")+'" data-id="'+x.id+'"><b>'+(lang==="zh"?x.name_zh:x.name_en)+"</b><span>"+x.id+" · "+x.spec.type+" · "+x.spec.denier+"D</span></button>").join("");
+ document.querySelectorAll(".p").forEach(b=>b.onclick=()=>select(PRESETS.find(x=>x.id===b.dataset.id)))}
+function renderAxes(){$("axes").innerHTML=AXES.map(k=>{let vals=distinct(k);
+ if(k==="denier")vals=[...new Set([...vals.map(Number),5,15,20,30,40,60,80,100,110,150])].sort((a,b)=>a-b).map(String);
+ if(!vals.includes(String(spec[k])))vals.push(String(spec[k]));
+ return "<div><label>"+k+'</label><select data-axis="'+k+'">'+vals.map(v=>'<option'+(String(spec[k])===v?" selected":"")+">"+v+"</option>").join("")+"</select></div>"}).join("");
+ document.querySelectorAll("[data-axis]").forEach(sel=>sel.onchange=()=>{spec[sel.dataset.axis]=sel.dataset.axis==="denier"?+sel.value:sel.value;
+  $("curName").textContent=I18N[lang].customName;render()})}
+function render(){$("stage").innerHTML=renderSVG(spec);
+ const[a,an]=animePrompt(spec),[p,pn]=photoPrompt(spec);
+ $("animeOut").textContent=a;$("animeNeg").textContent=I18N[lang].neg+an;
+ $("photoOut").textContent=p;$("photoNeg").textContent=I18N[lang].neg+pn}
+function select(preset){cur=preset;spec=JSON.parse(JSON.stringify(preset.spec));
+ $("curName").textContent=(lang==="zh"?preset.name_zh:preset.name_en)+" · "+preset.id;
+ renderAxes();render();renderList()}
+const PAIRS=[["black-sheer-lace-thighhigh","Black sheer lace-top thigh-highs / 黑色透肤蕾丝边过膝袜"],["white-opaque-ribbed-overknee","White opaque ribbed over-knee / 白色不透罗纹过膝袜"],["diamond-fishnet-tights","Medium diamond fishnet tights / 中菱格网袜"],["gradient-sunset-thighhigh","Sunset gradient thigh-highs / 日落渐变过膝袜"],["back-seam-cuban-heel","Back-seam Cuban heel stockings / 后缝古巴跟长袜"],["argyle-knee-socks","Argyle knee socks / 菱格中筒袜"]];
+$("pairs").innerHTML=PAIRS.map(([id,name])=>'<figure class="pair"><div class="imgs"><img loading="lazy" src="examples/'+id+'-anime.webp" alt="Anime: '+name+'"><img loading="lazy" src="examples/'+id+'-photo.webp" alt="Photoreal: '+name+'"></div><figcaption>'+name+"<br><code>"+id+"</code> · anime / photoreal</figcaption></figure>").join("");
+function applyLang(){document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(I18N[lang][k])el.textContent=I18N[lang][k]});
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ fillSelect($("fType"),distinct("type"),true);fillSelect($("fColour"),COLOUR_WORDS,true);fillSelect($("fPattern"),distinct("pattern"),true);
+ if(cur)$("curName").textContent=(lang==="zh"?cur.name_zh:cur.name_en)+" · "+cur.id;
+ renderList();render()}
+$("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";applyLang()};
+["q","fType","fColour","fPattern"].forEach(id=>$(id).addEventListener("input",renderList));
+$("rand").onclick=()=>select(PRESETS[Math.floor(Math.random()*PRESETS.length)]);
+$("copySpec").onclick=()=>copyText(JSON.stringify(spec,null,2));
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(b.dataset.copy));
+document.querySelectorAll("[data-copyel]").forEach(b=>b.onclick=()=>copyText($(b.dataset.copyel).textContent));
+applyLang();select(PRESETS[0]);
+</script>
+</body>
+</html>

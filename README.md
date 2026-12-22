@@ -7,6 +7,8 @@ English | [简体中文](README.zh-CN.md)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-purple.svg)](skills/stocking-forge/SKILL.md)
 
+**▶ Live preview / 在线预览: https://zhliyang.github.io/stocking-forge/** — browse all presets, preview length/colour/denier/pattern, copy anime + photoreal prompts.
+
 > A structured Agent Skill for designing and generating legwear — anime illustration and photorealistic fashion photography — from one shared parameter system.
 
 **One design, two renderings.** Describe a stocking once (type, length, denier, material, pattern, trim, colour), and Stocking Forge translates it into model-ready prompts for anime models (Illustrious / NoobAI / NovelAI-style tags) and photoreal models (Flux / SDXL / GPT Image-style natural language).
