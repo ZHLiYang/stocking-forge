@@ -4,9 +4,9 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 44 specs (latest:
-  `olive-sheer-matte-pantyhose`, from fall/winter 2026 fashion coverage
-  of sheer olive hosiery; previous: `lavender-opaque-matte-thighhighs`,
+- Preset library grown 30 → 45 specs (latest:
+  `cobalt-opaque-matte-pantyhose`, from fall/winter 2026 coverage of
+  opaque cobalt tights; previous: `olive-sheer-matte-pantyhose`, `lavender-opaque-matte-thighhighs`,
   `chocolate-brown-opaque-matte-pantyhose`,
   `plum-sheer-matte-pantyhose`; untested, `tested: []`).
 - CLI: `--random` (seedable), `--search`, `--list --type`.
