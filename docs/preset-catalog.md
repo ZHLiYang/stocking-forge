@@ -1,6 +1,6 @@
 # Preset Catalog / 预设目录
 
-44 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
+45 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
 All presets are untested design specs (`tested: []`) until a rendering with model + seed is reviewed in.
 
 | # | id | 中文名 | English name | 类型 type | 透度 opacity (denier) | 图案 pattern |
@@ -49,6 +49,7 @@ All presets are untested design specs (`tested: []`) until a rendering with mode
 | 42 | `chocolate-brown-opaque-matte-pantyhose` | 巧克力棕不透哑光连裤袜 | Chocolate brown opaque matte pantyhose | pantyhose | 不透 (80D) | solid |
 | 43 | `lavender-opaque-matte-thighhighs` | 薰衣草紫不透哑光过膝袜 | Lavender opaque matte thigh-highs | thigh-highs | 不透 (80D) | solid |
 | 44 | `olive-sheer-matte-pantyhose` | 橄榄绿透肤哑光连裤袜 | Olive sheer matte pantyhose | pantyhose | 透肤 (15D) | solid |
+| 45 | `cobalt-opaque-matte-pantyhose` | 钴蓝不透哑光连裤袜 | Cobalt opaque matte pantyhose | pantyhose | 不透 (80D) | solid |
 
 ## Coverage / 覆盖分布
 
