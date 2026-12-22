@@ -52,3 +52,22 @@ python3 scripts/build_prompt.py --preset black-sheer-lace-thighhigh --style phot
 
 More pairs wanted: see the monthly challenge in [docs/community.md](../docs/community.md).
 Gallery images are CC BY 4.0 (see [LICENSE-DATA.md](../LICENSE-DATA.md)).
+
+## More pairs / 更多对照组
+
+Five additional preset pairs, generated 2026-12-22 the same way as above
+(adapter output + hand-written styling description, Muse image-generation
+tool, no model name or seed exposed — documented here, not in `tested`).
+Original adult characters/models, no real-person likeness.
+
+另外五组预设对照，2026-12-22 以相同方式生成（adapter 输出+手工造型
+描述，Muse 图像工具，未提供模型名与种子——记录在此，不写入 `tested`）。
+原创成年角色/模特，无真人肖像。
+
+| Preset / 预设 | Anime / 动漫版 | Photoreal / 写真版 |
+|---|---|---|
+| `white-opaque-ribbed-overknee`<br>White opaque ribbed over-knee / 白色不透罗纹过膝袜 | ![Anime: white opaque ribbed over-knee socks](white-opaque-ribbed-overknee-anime.webp) | ![Photoreal: white opaque ribbed over-knee socks](white-opaque-ribbed-overknee-photo.webp) |
+| `diamond-fishnet-tights`<br>Medium diamond fishnet tights / 中号菱形网袜 | ![Anime: medium diamond fishnet tights](diamond-fishnet-tights-anime.webp) | ![Photoreal: medium diamond fishnet tights](diamond-fishnet-tights-photo.webp) |
+| `gradient-sunset-thighhigh`<br>Sunset gradient thigh-highs / 落日渐变过膝袜 | ![Anime: sunset gradient thigh-highs](gradient-sunset-thighhigh-anime.webp) | ![Photoreal: sunset gradient thigh-highs](gradient-sunset-thighhigh-photo.webp) |
+| `back-seam-cuban-heel`<br>Back-seam Cuban heel stockings / 后竖线古巴跟复古袜 | ![Anime: back-seam Cuban heel stockings](back-seam-cuban-heel-anime.webp) | ![Photoreal: back-seam Cuban heel stockings](back-seam-cuban-heel-photo.webp) |
+| `argyle-knee-socks`<br>Argyle knee socks / 菱格纹中筒袜 | ![Anime: argyle knee socks](argyle-knee-socks-anime.webp) | ![Photoreal: argyle knee socks](argyle-knee-socks-photo.webp) |
