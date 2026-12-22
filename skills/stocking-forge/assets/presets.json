@@ -1537,5 +1537,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "mustard-opaque-matte-pantyhose",
+    "name_en": "Mustard opaque matte pantyhose",
+    "name_zh": "芥末黄不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "mustard, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
