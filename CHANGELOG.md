@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Preview site Tested Wall / 实测墙: data-driven wall section on the
+  preview page, sourced from the new `docs/tested-wall.json` (schema and
+  maintenance flow documented in its `_about` field and
+  `docs/community.md`). Initial entries are the six official example
+  pairs (12 images), badged as official examples with model/seed honestly
+  marked unknown (not exposed by the generation tool, not copied into
+  presets' `tested` fields); community submissions are shown as being
+  collected (none yet, none fabricated), with anime/photoreal filtering,
+  per-entry preset links (`?preset=<id>`), and submission links to
+  Discussion #1 and good-first-issues #2-#4 (real model + seed required,
+  CC BY 4.0, permanent credit).
 - Preview site challenge entry point / 挑战投稿入口: a bilingual
   Challenge #1 section ("One design, two renderings") on the preview page —
   three-step how-to, rules from `docs/community.md` (original adult
