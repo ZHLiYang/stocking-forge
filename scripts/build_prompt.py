@@ -170,12 +170,16 @@ TOE_HEEL_TAGS = [
 # Colour words recognised inside free-text colour descriptions, longest first
 # so e.g. "warm white" yields white and "deep violet" yields violet.
 # Multi-word colour phrases whose anime tag differs from the base colour
-# word (icy/pale/baby blue is light_blue_legwear, not plain blue_legwear).
+# word (icy/pale/baby blue is light_blue_legwear, not plain blue_legwear;
+# seafoam/mint green is light_green_legwear, not plain green_legwear).
 COLOUR_PHRASES = {
     "icy blue": "light_blue",
     "pale blue": "light_blue",
     "baby blue": "light_blue",
     "light blue": "light_blue",
+    "seafoam green": "light_green",
+    "mint green": "light_green",
+    "pale green": "light_green",
 }
 
 COLOUR_WORDS = [
