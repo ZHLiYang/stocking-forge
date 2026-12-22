@@ -70,11 +70,11 @@
   assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 80 specs (latest:
-  `dark-teal-opaque-matte-pantyhose`, from winter 2026 blue-palette /
-  dark-teal and aqua coloured-tights coverage with coloured-opaque
-  60–80D hosiery guidance;
-  previous: `cobalt-blue-floral-lace-pantyhose`, `white-micro-polka-dot-opaque-pantyhose`, `tomato-red-sheer-matte-pantyhose`, `seafoam-green-opaque-matte-pantyhose`, `nude-sheer-matte-knee-highs`, `icy-blue-opaque-matte-pantyhose`, `plum-opaque-matte-pantyhose`, `black-sheer-matte-knee-highs`, `white-satin-bow-thighhighs`,
+- Preset library grown 30 → 81 specs (latest:
+  `white-floral-lace-pantyhose`, from fall/winter 2026 white lace
+  tights on the London runway, daytime-lace 20–30D hosiery guidance
+  and white as the most-used cosplay legwear colour;
+  previous: `dark-teal-opaque-matte-pantyhose`, `cobalt-blue-floral-lace-pantyhose`, `white-micro-polka-dot-opaque-pantyhose`, `tomato-red-sheer-matte-pantyhose`, `seafoam-green-opaque-matte-pantyhose`, `nude-sheer-matte-knee-highs`, `icy-blue-opaque-matte-pantyhose`, `plum-opaque-matte-pantyhose`, `black-sheer-matte-knee-highs`, `white-satin-bow-thighhighs`,
   `lavender-sheer-matte-pantyhose`, `black-white-checkered-thighhighs`,
   `chocolate-sheer-matte-pantyhose`,
   `cream-ribbed-knee-socks`,
