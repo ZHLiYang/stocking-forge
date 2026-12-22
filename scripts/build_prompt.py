@@ -99,7 +99,9 @@ PATTERN_TAGS = [
     (("horizontal stripe",), ["striped_legwear", "horizontal_stripes"]),
     (("vertical stripe",), ["striped_legwear", "vertical_stripes"]),
     (("striped", "stripe"), ["striped_legwear"]),
-    (("plaid", "checkered", "checked"), ["plaid_legwear"]),
+    (("checkerboard", "checkered", "checked"),
+     ["checkered_legwear", "two-tone_legwear"]),
+    (("plaid",), ["plaid_legwear"]),
     (("floral print",), ["floral_print_legwear"]),
     (("floral lace",), ["floral_lace_legwear"]),
     (("floral",), ["floral_print_legwear"]),
@@ -243,6 +245,8 @@ def _colour_tags(colour, pattern=""):
 
     found = _colours_in(text)
     multi = (is_gradient or "argyle" in str(pattern).lower()
+             or "checkered" in str(pattern).lower()
+             or "plaid" in str(pattern).lower()
              or "stripe" in text or text.count(",") >= 1 and len(found) > 2)
     limit = 3 if multi else 1
     tags += [f"{c}_legwear" for c in found[:limit]]
@@ -383,6 +387,10 @@ def _pattern_phrase(spec):
         return "straight vertical stripes running unbroken from top band to toe"
     if "stripe" in pattern:
         return "even stripes following the shape of the leg"
+    if "checkered" in pattern or "checkerboard" in pattern:
+        return ("crisp black-and-white checkerboard squares, even grid "
+                "following the leg's curve, pattern scale consistent "
+                "down the leg")
     if "argyle" in pattern:
         return "crisp argyle diamonds, pattern scale consistent down the leg"
     if "gradient" in pattern or "gradient" in str(spec["colour"]).lower():
