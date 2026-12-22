@@ -12,6 +12,9 @@ Checks (all problems are collected and printed, exit code 1 if any):
   * tested is a list; entries (when present) record track/model/seed/image
     and the image path must exist on disk (resolved against the repo root)
     -- an empty tested list is expected for untested presets, never an error
+  * assets/presets.schema.json (the published JSON Schema for AI tools and
+    editors) stays in sync with the rules above: required fields, the ten
+    axes, type/length enums and pairings, and tested-entry fields
 
 Usage:
     python3 scripts/validate_presets.py [path/to/presets.json]
@@ -23,6 +26,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_PATH = ROOT / "skills/stocking-forge/assets/presets.json"
+SCHEMA_PATH = ROOT / "skills/stocking-forge/assets/presets.schema.json"
 
 REQUIRED_FIELDS = ("id", "name_en", "name_zh", "author", "spec", "tested")
 SPEC_AXES = ("type", "length", "denier", "material", "colour",
@@ -181,6 +185,60 @@ def validate(data, root=ROOT):
     return errors
 
 
+
+def check_schema(schema_path=SCHEMA_PATH):
+    """Return problems if presets.schema.json drifts from these rules.
+
+    The schema is the machine-readable contract other tools validate
+    against; this keeps it from silently diverging from the validator.
+    Standard library only -- structural comparison, not a JSON Schema
+    engine. Id uniqueness and tested-image existence cannot be expressed
+    in JSON Schema and stay validator-only.
+    """
+    if not schema_path.exists():
+        return [f"schema file not found: {schema_path}"]
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{schema_path} is not valid JSON: {exc}"]
+    errors = []
+    defs = schema.get("$defs", {}) if isinstance(schema, dict) else {}
+    preset = defs.get("preset", {})
+    spec = defs.get("spec", {})
+    tested = defs.get("testedEntry", {})
+    if tuple(preset.get("required", ())) != REQUIRED_FIELDS:
+        errors.append("schema preset.required != validator REQUIRED_FIELDS")
+    if set(preset.get("properties", {})) != set(REQUIRED_FIELDS):
+        errors.append("schema preset.properties != validator REQUIRED_FIELDS")
+    if tuple(spec.get("required", ())) != SPEC_AXES:
+        errors.append("schema spec.required != the ten taxonomy axes")
+    if set(spec.get("properties", {})) != set(SPEC_AXES):
+        errors.append("schema spec.properties != the ten taxonomy axes")
+    props = spec.get("properties", {})
+    if set(props.get("type", {}).get("enum", ())) != set(TYPE_LENGTHS):
+        errors.append("schema spec.type enum != validator known types")
+    lengths = {length for allowed in TYPE_LENGTHS.values()
+               for length in allowed}
+    if set(props.get("length", {}).get("enum", ())) != lengths:
+        errors.append("schema spec.length enum != validator lengths")
+    pairings = {}
+    for rule in spec.get("allOf", []):
+        try:
+            pairings[rule["if"]["properties"]["type"]["const"]] = set(
+                rule["then"]["properties"]["length"]["enum"])
+        except (KeyError, TypeError):
+            errors.append("schema spec.allOf has a malformed pairing rule")
+    if pairings != TYPE_LENGTHS:
+        errors.append("schema type/length pairings != validator TYPE_LENGTHS")
+    if tuple(tested.get("required", ())) != TESTED_FIELDS:
+        errors.append("schema testedEntry.required != validator TESTED_FIELDS")
+    track_enum = (tested.get("properties", {}).get("track", {})
+                  .get("enum", ()))
+    if set(track_enum) != {"anime", "photo"}:
+        errors.append("schema testedEntry.track enum != anime/photo")
+    return errors
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     path = pathlib.Path(argv[0]) if argv else DEFAULT_PATH
@@ -193,7 +251,7 @@ def main(argv=None):
         print(f"ERROR: {path} is not valid JSON: {exc}", file=sys.stderr)
         return 1
 
-    errors = validate(data)
+    errors = validate(data) + check_schema()
     if errors:
         print(f"INVALID: {path} has {len(errors)} problem(s):",
               file=sys.stderr)
