@@ -891,5 +891,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "burgundy-floral-lace-pantyhose",
+    "name_en": "Burgundy floral lace pantyhose",
+    "name_zh": "酒红色花卉蕾丝连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 40,
+      "material": "floral lace",
+      "colour": "burgundy, warm undertone",
+      "pattern": "floral lace",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
