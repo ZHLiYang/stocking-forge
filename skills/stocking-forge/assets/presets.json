@@ -1081,7 +1081,7 @@
       "fastening": "none"
     },
     "tested": []
-    },
+  },
   {
     "id": "white-opaque-matte-thighhighs",
     "name_en": "White opaque matte thigh-highs",
@@ -1112,6 +1112,25 @@
       "denier": 20,
       "material": "matte nylon",
       "colour": "mustard, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "black-opaque-matte-pantyhose",
+    "name_en": "Black opaque matte pantyhose",
+    "name_zh": "黑色不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "black, neutral undertone",
       "pattern": "solid",
       "trim": "plain waistband",
       "seam": "none",
