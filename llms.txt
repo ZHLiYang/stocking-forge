@@ -26,6 +26,7 @@ python3 scripts/build_prompt.py --random --seed 42
 
 - [README](https://github.com/ZHLiYang/stocking-forge/blob/main/README.md): overview, quick start, status and content policy.
 - [中文 README](https://github.com/ZHLiYang/stocking-forge/blob/main/README.zh-CN.md): Chinese overview and quick start.
+- [AGENTS.md](https://github.com/ZHLiYang/stocking-forge/blob/main/AGENTS.md): for AI agents — when to use the project, install, CLI usage, workflow and content boundaries.
 - [SKILL.md](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/SKILL.md): agent instructions — workflow, output order and hard rules.
 - [Taxonomy](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/taxonomy.md): the 10-axis legwear parameter system (EN/中文).
 - [Preset catalog](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/preset-catalog.md): searchable table of every preset spec.

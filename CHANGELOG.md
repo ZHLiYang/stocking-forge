@@ -33,6 +33,10 @@
   not an AI render), 10-axis customization with live anime + photoreal
   prompt copy (JS adapter verified identical to `scripts/build_prompt.py`
   on all embedded presets), gallery of the six example pairs, zh/en UI.
+- AI discoverability: root `AGENTS.md` (when to use the project, install,
+  verified CLI usage, workflow, honesty rules for untested preset data,
+  contributing checklist and content boundaries) for AI agents working
+  with or in the repository; linked from `llms.txt`.
 - AI discoverability: root `llms.txt` (one-line summary, install command,
   CLI examples, key-file links, use / do-not-use boundaries) so AI
   assistants and search engines can find and correctly use the project.
