@@ -169,6 +169,15 @@ TOE_HEEL_TAGS = [
 
 # Colour words recognised inside free-text colour descriptions, longest first
 # so e.g. "warm white" yields white and "deep violet" yields violet.
+# Multi-word colour phrases whose anime tag differs from the base colour
+# word (icy/pale/baby blue is light_blue_legwear, not plain blue_legwear).
+COLOUR_PHRASES = {
+    "icy blue": "light_blue",
+    "pale blue": "light_blue",
+    "baby blue": "light_blue",
+    "light blue": "light_blue",
+}
+
 COLOUR_WORDS = [
     "burgundy", "lavender", "charcoal", "chocolate", "crimson", "scarlet",
     "violet", "purple", "orange", "yellow", "silver", "golden", "cream",
@@ -191,8 +200,13 @@ def _mapped_tags(value, table):
 def _colours_in(text):
     """Colour words in order of appearance (not vocabulary order)."""
     hits = []
+    masked = text
+    for phrase, tag_colour in COLOUR_PHRASES.items():
+        for match in re.finditer(rf"\b{phrase}\b", text):
+            hits.append((match.start(), tag_colour))
+            masked = masked[:match.start()] + " " * len(phrase) + masked[match.end():]
     for colour in COLOUR_WORDS:
-        for match in re.finditer(rf"\b{colour}\b", text):
+        for match in re.finditer(rf"\b{colour}\b", masked):
             hits.append((match.start(), colour))
     ordered = []
     for _, colour in sorted(hits):
