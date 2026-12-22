@@ -5,10 +5,10 @@ take part, how the monthly challenge works, and how moderation works.
 Stocking Forge 是时尚 / 服装设计工具。本页说明参与方式、月度挑战规则与
 版主巡查规则。
 
-Current state (v0.1): 30 structured preset specs, all still untested
-(`tested` empty), one example pair in [examples/](../examples/README.md).
+Current state (v0.1): 40 structured preset specs, all still untested
+(`tested` empty), six example pairs in [examples/](../examples/README.md).
 The most useful contribution right now is a tested rendering.
-现状（v0.1）：30 个结构化预设规格，全部未实测，示例图 1 对。现在最有
+现状（v0.1）：40 个结构化预设规格，全部未实测，示例图 6 对。现在最有
 价值的贡献是给预设补实测渲染。
 
 ## Ways to take part / 参与方式

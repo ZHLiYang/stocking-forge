@@ -1,6 +1,6 @@
 # Preset Catalog / 预设目录
 
-30 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
+40 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
 All presets are untested design specs (`tested: []`) until a rendering with model + seed is reviewed in.
 
 | # | id | 中文名 | English name | 类型 type | 透度 opacity (denier) | 图案 pattern |
@@ -35,11 +35,21 @@ All presets are untested design specs (`tested: []`) until a rendering with mode
 | 28 | `cream-cable-knit-leg-warmers` | 奶油色绞花针织袜套 | Cream cable-knit leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | cable knit |
 | 29 | `grey-ribbed-leg-warmers` | 花灰色罗纹袜套 | Heather grey ribbed leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | vertical rib |
 | 30 | `pastel-gradient-leg-warmers` | 粉彩渐变袜套 | Pastel gradient leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | gradient |
+| 31 | `black-floral-lace-pantyhose` | 黑色花卉蕾丝连裤袜 | Black floral lace pantyhose | pantyhose | 半透 (40D) | floral lace |
+| 32 | `black-white-striped-knee-socks` | 黑白条纹中筒袜 | Black-and-white striped knee socks | knee-highs | 不透 (90D) | horizontal stripe |
+| 33 | `cream-cable-knit-thighhighs` | 奶油色绞花针织过膝袜 | Cream cable-knit over-knee socks | thigh-highs | 不透 (110D) | cable knit |
+| 34 | `nude-sheer-thighhighs` | 肤色素面透肤过膝袜 | Nude sheer thigh-highs | thigh-highs | 透肤 (15D) | solid |
+| 35 | `red-opaque-pantyhose` | 红色不透连裤袜 | Red opaque pantyhose | pantyhose | 不透 (90D) | solid |
+| 36 | `navy-opaque-pantyhose` | 藏青色不透连裤袜 | Navy opaque pantyhose | pantyhose | 不透 (110D) | solid |
+| 37 | `white-small-mesh-fishnet-thighhigh` | 白色小网眼过膝网袜 | White small-mesh fishnet thigh-highs | thigh-highs | 透肤 (20D) | small diamond fishnet |
+| 38 | `black-velvet-thighhigh` | 黑色天鹅绒过膝袜 | Black velvet thigh-highs | thigh-highs | 不透 (90D) | solid |
+| 39 | `pink-satin-garter-stockings` | 粉色缎面吊带袜 | Pink satin-finish garter stockings | garter stockings | 透肤 (20D) | solid |
+| 40 | `brown-ribbed-leg-warmers` | 棕色罗纹袜套 | Brown ribbed leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | vertical rib |
 
 ## Coverage / 覆盖分布
 
-- **Type 类型**: thigh-highs ×9, pantyhose ×6, knee-highs ×3, fishnet tights ×3, garter stockings ×3, ankle socks ×3, leg warmers ×3
-- **Material 材质**: matte nylon ×11, mesh ×4, cotton knit ×3, ribbed cotton knit ×2, glossy nylon ×1, velvet-touch nylon ×1, floral lace ×1, velvet ×1, cotton knit with lace ×1, cotton knit with satin trim ×1, satin-finish nylon ×1, cable-knit wool blend ×1, ribbed knit ×1, fluffy knit ×1
-- **Pattern 图案**: solid ×13, vertical rib ×3, medium diamond fishnet ×2, gradient ×2, horizontal stripe ×2, polka dot ×1, floral print ×1, floral lace ×1, vertical lettering along outer calf ×1, argyle ×1, small diamond fishnet ×1, large diamond fishnet ×1, cable knit ×1
-- **Opacity 透度**: 透肤 ×10, 不透 ×4, 极透 ×1, 半透 ×5, 半哑光 ×7, 针织袜套不以丹尼尔计 ×3
+- **Type 类型**: thigh-highs ×13, pantyhose ×9, knee-highs ×4, fishnet tights ×3, garter stockings ×4, ankle socks ×3, leg warmers ×4
+- **Material 材质**: matte nylon ×14, mesh ×5, cotton knit ×4, ribbed cotton knit ×2, floral lace ×2, velvet ×2, satin-finish nylon ×2, cable-knit wool blend ×2, ribbed knit ×2, glossy nylon ×1, velvet-touch nylon ×1, cotton knit with lace ×1, cotton knit with satin trim ×1, fluffy knit ×1
+- **Pattern 图案**: solid ×18, vertical rib ×4, horizontal stripe ×3, medium diamond fishnet ×2, gradient ×2, floral lace ×2, small diamond fishnet ×2, cable knit ×2, polka dot ×1, floral print ×1, vertical lettering along outer calf ×1, argyle ×1, large diamond fishnet ×1
+- **Opacity 透度**: 透肤 ×13, 不透 ×9, 极透 ×1, 半透 ×6, 半哑光 ×7, 针织袜套不以丹尼尔计 ×4
 - **Denier range**: 5D–110D（针织袜套 leg warmers 不以丹尼尔计，适配器不输出 denier 措辞；其 spec.denier 仅作内部不透明度代理值）
