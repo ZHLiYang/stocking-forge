@@ -372,5 +372,88 @@ class TestWave3Regressions(unittest.TestCase):
             self.assertEqual(validate_presets.validate(presets), [])
 
 
+class TestRandomSearchAndTypeFilter(unittest.TestCase):
+    def test_random_seed_is_reproducible(self):
+        first = run_cli("--random", "--seed", "42", "--style", "anime")
+        second = run_cli("--random", "--seed", "42", "--style", "anime")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        self.assertEqual(first.stdout, second.stdout)
+        self.assertIn("POSITIVE:", first.stdout)
+        # Same seed via JSON picks the same, real preset.
+        payload = json.loads(run_cli(
+            "--random", "--seed", "42", "--style", "photo",
+            "--format", "json").stdout)
+        self.assertIn(payload["preset"],
+                      {p["id"] for p in build_prompt.load_presets()})
+        self.assertEqual(payload["style"], "photo")
+        # The pick helper itself is seed-stable.
+        presets = build_prompt.load_presets()
+        self.assertEqual(build_prompt.pick_random(presets, 7)["id"],
+                         build_prompt.pick_random(presets, 7)["id"])
+
+    def test_random_without_style_prints_both_tracks(self):
+        result = run_cli("--random", "--seed", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("[anime]", result.stdout)
+        self.assertIn("[photo]", result.stdout)
+        payload = json.loads(run_cli(
+            "--random", "--seed", "1", "--format", "json").stdout)
+        self.assertTrue(payload["anime"]["positive"].strip())
+        self.assertTrue(payload["photo"]["positive"].strip())
+
+    def test_seed_without_random_is_an_error(self):
+        result = run_cli("--seed", "42", "--preset", KNOWN_ID,
+                         "--style", "anime")
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_search_matches_id_english_and_chinese(self):
+        by_id_fragment = run_cli("--search", "argyle")
+        self.assertEqual(by_id_fragment.returncode, 0, by_id_fragment.stderr)
+        self.assertIn("argyle-knee-socks", by_id_fragment.stdout)
+        by_english = run_cli("--search", "LACE")  # case-insensitive
+        self.assertEqual(by_english.returncode, 0, by_english.stderr)
+        self.assertIn(KNOWN_ID, by_english.stdout)
+        by_chinese = run_cli("--search", "蕾丝")
+        self.assertEqual(by_chinese.returncode, 0, by_chinese.stderr)
+        self.assertIn(KNOWN_ID, by_chinese.stdout)
+        # Search output lines keep the --list shape: id, name_en, name_zh.
+        for line in by_chinese.stdout.strip().splitlines():
+            self.assertEqual(len(line.split("\t")), 3, line)
+
+    def test_search_no_match_exits_nonzero_with_hint(self):
+        result = run_cli("--search", "no-such-keyword-xyz")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no presets match", result.stderr)
+        self.assertIn("没有匹配", result.stderr)
+
+    def test_list_type_filter(self):
+        result = run_cli("--list", "--type", "pantyhose")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        expected = {p["id"] for p in build_prompt.load_presets()
+                    if p["spec"]["type"] == "pantyhose"}
+        listed = {line.split("\t")[0]
+                  for line in result.stdout.strip().splitlines()}
+        self.assertEqual(listed, expected)
+        # Hyphenated spelling of a spaced type works too.
+        fishnet = run_cli("--list", "--type", "fishnet-tights")
+        self.assertEqual(fishnet.returncode, 0, fishnet.stderr)
+        self.assertIn("diamond-fishnet-tights", fishnet.stdout)
+        # JSON listing respects the filter as well.
+        payload = json.loads(run_cli(
+            "--list", "--type", "thigh-highs", "--format", "json").stdout)
+        self.assertEqual(
+            {p["id"] for p in payload},
+            {p["id"] for p in build_prompt.load_presets()
+             if p["spec"]["type"] == "thigh-highs"})
+
+    def test_list_unknown_type_lists_available_types(self):
+        result = run_cli("--list", "--type", "hats")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("unknown type: hats", result.stderr)
+        for type_name in build_prompt.available_types(
+                build_prompt.load_presets()):
+            self.assertIn(type_name, result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
