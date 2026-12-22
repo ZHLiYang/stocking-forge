@@ -2,6 +2,11 @@
 
 # Stocking Forge
 
+[![CI](https://github.com/ZHLiYang/stocking-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/ZHLiYang/stocking-forge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-purple.svg)](skills/stocking-forge/SKILL.md)
+
 > 一个结构化的 Agent Skill，用于设计和生成丝袜类 legwear——动漫插画与写真级时尚摄影两种渲染，共用一套参数体系。
 
 **一个设计，两种渲染。** 只需描述一次丝袜（类型、长度、丹尼尔数、材质、图案、袜口、颜色），Stocking Forge 就能把它翻译成可直接用于模型的提示词：动漫模型用标签风（Illustrious / NoobAI / NovelAI 风格），写真模型用自然语言（Flux / SDXL / GPT Image 风格）。
@@ -9,9 +14,14 @@
 这是一个面向插画师、角色设计师、cosplayer、VTuber 画师和丝袜电商的时尚 / 服装设计工具。所有示例角色均为原创成年角色（18+）。
 
 
-| 动漫版 | 写真版 |
-|---|---|
-| ![动漫版：黑色透肤蕾丝边过膝袜](examples/black-sheer-lace-thighhigh-anime.webp) | ![写真版：黑色透肤蕾丝边过膝袜](examples/black-sheer-lace-thighhigh-photo.webp) |
+| 预设 | 动漫版 | 写真版 |
+|---|---|---|
+| `black-sheer-lace-thighhigh`<br>黑色透肤蕾丝边过膝袜 | ![动漫版：黑色透肤蕾丝边过膝袜](examples/black-sheer-lace-thighhigh-anime.webp) | ![写真版：黑色透肤蕾丝边过膝袜](examples/black-sheer-lace-thighhigh-photo.webp) |
+| `white-opaque-ribbed-overknee`<br>白色不透罗纹过膝袜 | ![动漫版：白色不透罗纹过膝袜](examples/white-opaque-ribbed-overknee-anime.webp) | ![写真版：白色不透罗纹过膝袜](examples/white-opaque-ribbed-overknee-photo.webp) |
+| `diamond-fishnet-tights`<br>中号菱形网袜 | ![动漫版：中号菱形网袜](examples/diamond-fishnet-tights-anime.webp) | ![写真版：中号菱形网袜](examples/diamond-fishnet-tights-photo.webp) |
+| `gradient-sunset-thighhigh`<br>落日渐变过膝袜 | ![动漫版：落日渐变过膝袜](examples/gradient-sunset-thighhigh-anime.webp) | ![写真版：落日渐变过膝袜](examples/gradient-sunset-thighhigh-photo.webp) |
+| `back-seam-cuban-heel`<br>后竖线古巴跟复古袜 | ![动漫版：后竖线古巴跟复古袜](examples/back-seam-cuban-heel-anime.webp) | ![写真版：后竖线古巴跟复古袜](examples/back-seam-cuban-heel-photo.webp) |
+| `argyle-knee-socks`<br>菱格纹中筒袜 | ![动漫版：菱格纹中筒袜](examples/argyle-knee-socks-anime.webp) | ![写真版：菱格纹中筒袜](examples/argyle-knee-socks-photo.webp) |
 
 *同一预设（`black-sheer-lace-thighhigh`）的双轨渲染。参数、提示词与来源见 [examples/](examples/README.md)。*
 
@@ -26,13 +36,17 @@
 
 ## 快速开始
 
-把 skill 复制到你的 agent 的 skills 目录：
-
-先克隆本仓库，再把 skill 复制到你的 agent 的 skills 目录（目标路径按
-你的 agent 调整，例如 `~/.agents/skills/`）：
+一行命令安装（skills CLI，支持 Claude Code / Cursor / Codex / Copilot 等 70+ agent）：
 
 ```bash
-git clone <本仓库地址>
+npx skills add ZHLiYang/stocking-forge
+```
+
+或手动安装：克隆本仓库，再把 skill 复制到你的 agent 的 skills 目录
+（目标路径按你的 agent 调整，例如 `~/.agents/skills/`）：
+
+```bash
+git clone https://github.com/ZHLiYang/stocking-forge.git
 cp -r stocking-forge/skills/stocking-forge ~/.agents/skills/
 ```
 

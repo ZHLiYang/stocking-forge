@@ -2,6 +2,11 @@ English | [简体中文](README.zh-CN.md)
 
 # Stocking Forge
 
+[![CI](https://github.com/ZHLiYang/stocking-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/ZHLiYang/stocking-forge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-purple.svg)](skills/stocking-forge/SKILL.md)
+
 > A structured Agent Skill for designing and generating legwear — anime illustration and photorealistic fashion photography — from one shared parameter system.
 
 **One design, two renderings.** Describe a stocking once (type, length, denier, material, pattern, trim, colour), and Stocking Forge translates it into model-ready prompts for anime models (Illustrious / NoobAI / NovelAI-style tags) and photoreal models (Flux / SDXL / GPT Image-style natural language).
@@ -9,9 +14,14 @@ English | [简体中文](README.zh-CN.md)
 This is a fashion / costume-design tool for illustrators, character designers, cosplayers, VTuber artists and legwear e-commerce. All example characters are original adults (18+).
 
 
-| Anime | Photoreal |
-|---|---|
-| ![Anime: black sheer lace-top thigh-highs](examples/black-sheer-lace-thighhigh-anime.webp) | ![Photoreal: black sheer lace-top thigh-highs](examples/black-sheer-lace-thighhigh-photo.webp) |
+| Preset | Anime | Photoreal |
+|---|---|---|
+| `black-sheer-lace-thighhigh`<br>Black sheer lace-top thigh-highs | ![Anime: Black sheer lace-top thigh-highs](examples/black-sheer-lace-thighhigh-anime.webp) | ![Photoreal: Black sheer lace-top thigh-highs](examples/black-sheer-lace-thighhigh-photo.webp) |
+| `white-opaque-ribbed-overknee`<br>White opaque ribbed over-knee | ![Anime: White opaque ribbed over-knee](examples/white-opaque-ribbed-overknee-anime.webp) | ![Photoreal: White opaque ribbed over-knee](examples/white-opaque-ribbed-overknee-photo.webp) |
+| `diamond-fishnet-tights`<br>Medium diamond fishnet tights | ![Anime: Medium diamond fishnet tights](examples/diamond-fishnet-tights-anime.webp) | ![Photoreal: Medium diamond fishnet tights](examples/diamond-fishnet-tights-photo.webp) |
+| `gradient-sunset-thighhigh`<br>Sunset gradient thigh-highs | ![Anime: Sunset gradient thigh-highs](examples/gradient-sunset-thighhigh-anime.webp) | ![Photoreal: Sunset gradient thigh-highs](examples/gradient-sunset-thighhigh-photo.webp) |
+| `back-seam-cuban-heel`<br>Back-seam Cuban heel stockings | ![Anime: Back-seam Cuban heel stockings](examples/back-seam-cuban-heel-anime.webp) | ![Photoreal: Back-seam Cuban heel stockings](examples/back-seam-cuban-heel-photo.webp) |
+| `argyle-knee-socks`<br>Argyle knee socks | ![Anime: Argyle knee socks](examples/argyle-knee-socks-anime.webp) | ![Photoreal: Argyle knee socks](examples/argyle-knee-socks-photo.webp) |
 
 *Same preset (`black-sheer-lace-thighhigh`), two tracks. Spec, prompts and provenance: [examples/](examples/README.md).*
 
@@ -26,13 +36,17 @@ Prompt lists are copied in a day. This project is built on four assets that comp
 
 ## Quick start
 
-Copy the skill into your agent's skills directory:
-
-Clone this repository, then copy the skill into your agent's skills
-directory (adjust the destination to your agent, e.g. `~/.agents/skills/`):
+One command (skills CLI, works with Claude Code / Cursor / Codex / Copilot and 70+ agents):
 
 ```bash
-git clone <this-repository-url>
+npx skills add ZHLiYang/stocking-forge
+```
+
+Or manually: clone this repository, then copy the skill into your agent's
+skills directory (adjust the destination to your agent, e.g. `~/.agents/skills/`):
+
+```bash
+git clone https://github.com/ZHLiYang/stocking-forge.git
 cp -r stocking-forge/skills/stocking-forge ~/.agents/skills/
 ```
 
