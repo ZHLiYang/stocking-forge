@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- AI discoverability: `skills/stocking-forge/assets/presets.schema.json`,
+  a JSON Schema (draft 2020-12) for `presets.json` — required fields, the
+  10 taxonomy axes with descriptions, type/length enums and physically
+  consistent pairings, and the `tested` entry shape (empty = untested).
+  `scripts/validate_presets.py` now verifies the schema stays in sync
+  with its own rules; linked from `llms.txt`, `AGENTS.md` and both READMEs.
+
 - Preview site Taxonomy Standard / 参数标准页: a bilingual
   `#taxonomy` section on the preview page visualising the 10-axis
   parameter system from `skills/stocking-forge/references/taxonomy.md` —

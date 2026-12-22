@@ -71,6 +71,7 @@ skills/stocking-forge/
   references/anime.md       # anime rendering rules + failure modes
   references/photoreal.md   # photoreal rendering rules + failure modes
   assets/presets.json       # preset seed library (structured data)
+  assets/presets.schema.json # JSON Schema for presets.json (10-axis contract)
 scripts/build_prompt.py     # deterministic preset -> prompt translator
 examples/                   # example renderings with spec, prompts, provenance
 docs/preset-catalog.md      # catalog of the 78 seed preset specs

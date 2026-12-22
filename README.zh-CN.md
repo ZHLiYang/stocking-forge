@@ -69,6 +69,7 @@ skills/stocking-forge/
   references/anime.md       # 动漫渲染规则 + 失败模式
   references/photoreal.md   # 写真渲染规则 + 失败模式
   assets/presets.json       # 预设种子库（结构化数据）
+  assets/presets.schema.json # presets.json 的 JSON Schema（10 轴契约）
 scripts/build_prompt.py     # 确定性的预设 -> 提示词翻译器
 examples/                   # 示例渲染（参数、提示词与来源）
 docs/preset-catalog.md      # 78 个种子预设规格目录

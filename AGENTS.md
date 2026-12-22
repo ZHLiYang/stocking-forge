@@ -65,7 +65,9 @@ python3 scripts/build_prompt.py --random --seed 42     # reproducible random pic
    State any defaults you fill in.
 2. Check the preset library first
    ([`skills/stocking-forge/assets/presets.json`](skills/stocking-forge/assets/presets.json),
-   human-readable table in [`docs/preset-catalog.md`](docs/preset-catalog.md)).
+   human-readable table in [`docs/preset-catalog.md`](docs/preset-catalog.md);
+   machine-readable contract in
+   [`skills/stocking-forge/assets/presets.schema.json`](skills/stocking-forge/assets/presets.schema.json)).
    If a preset is close, start from it and say what you changed.
 3. Render through the matching adapter, from the same spec for both
    tracks: [`references/anime.md`](skills/stocking-forge/references/anime.md),

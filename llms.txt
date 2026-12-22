@@ -31,6 +31,7 @@ python3 scripts/build_prompt.py --random --seed 42
 - [Taxonomy](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/taxonomy.md): the 10-axis legwear parameter system (EN/中文).
 - [Preset catalog](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/preset-catalog.md): searchable table of every preset spec.
 - [presets.json](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/assets/presets.json): structured preset data (CC BY 4.0).
+- [presets.schema.json](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/assets/presets.schema.json): JSON Schema (draft 2020-12) for presets.json — required fields, the 10 axes, type/length enums and pairings, tested-entry shape. Validate preset data against it before use.
 - [FAQ](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/faq.md): denier guide, colour glossary and beginner questions.
 
 ## Adapters
