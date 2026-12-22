@@ -4,9 +4,10 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 54 specs (latest:
-  `black-tonal-star-sheer-pantyhose`, from December 2026 party-season
-  star-print hosiery coverage; previous: `navy-plaid-matte-thighhighs`,
+- Preset library grown 30 → 55 specs (latest:
+  `pink-white-striped-thighhighs`, from December 2026 cosplay/anime-community
+  striped thigh-high coverage; previous: `black-tonal-star-sheer-pantyhose`,
+  `navy-plaid-matte-thighhighs`,
   `black-mini-heart-sheer-pantyhose`,
   `forest-green-opaque-matte-pantyhose`,
   `violet-opaque-matte-thighhighs`,
