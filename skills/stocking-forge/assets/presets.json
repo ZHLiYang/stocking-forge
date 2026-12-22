@@ -910,5 +910,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "charcoal-argyle-pantyhose",
+    "name_en": "Charcoal argyle pantyhose",
+    "name_zh": "炭灰菱格纹连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 60,
+      "material": "matte nylon",
+      "colour": "charcoal, cream and burgundy",
+      "pattern": "argyle",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
