@@ -758,5 +758,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "plum-sheer-matte-pantyhose",
+    "name_en": "Plum sheer matte pantyhose",
+    "name_zh": "梅子紫透肤哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "plum, cool undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
