@@ -1,0 +1,158 @@
+{
+  "_about": {
+    "purpose": "Data source for the Tested Wall section of the preview site (index.html). build.py in the maintainers' preview-site generator reads this file and embeds `entries` into the page; edit this file, rebuild, and re-upload index.html to update the wall.",
+    "schema": {
+      "preset_id": "id of an existing preset in skills/stocking-forge/assets/presets.json",
+      "style": "anime | photo",
+      "origin": "official | community — official examples are labelled as such and are NOT community submissions",
+      "model": "real model name used; write 'unknown (...)' only when the tool genuinely did not expose it — never invent one",
+      "seed": "real seed used; same honesty rule as model",
+      "image_url": "repo-relative path (e.g. examples/<file>.webp) or a stable https URL",
+      "author": "credit name/handle, kept permanently",
+      "date": "YYYY-MM-DD the rendering was produced/accepted",
+      "source_url": "link to the submission/provenance (Discussion, issue, or examples/README.md)"
+    },
+    "honesty": "The initial 12 entries are the six official example pairs from examples/README.md. They were generated 2026-12-22 with the Muse image-generation tool, which did not expose a model name or seed, so both are recorded as unknown and these entries are deliberately NOT copied into presets' `tested` fields (tested requires model + seed). No community submissions exist yet; do not fabricate any.",
+    "adding_a_community_entry": [
+      "1. Submission arrives via Challenge Discussion #1 or a good-first-issue (#2-#4) with image + real model + real seed + author credit, CC BY 4.0.",
+      "2. Maintainer reviews: original adult character (18+), no copyrighted character / real-person likeness, metadata plausible and complete.",
+      "3. Save the image under examples/ (preferred) or keep a stable external URL; append an entry here with origin='community'.",
+      "4. Backfill the preset's `tested` array in skills/stocking-forge/assets/presets.json with {model, seed, style, image, author, date} (only when model+seed are real).",
+      "5. Rebuild the preview site so index.html embeds the new entries, validate, commit, upload index.html (+ this file + presets.json if changed)."
+    ]
+  },
+  "entries": [
+    {
+      "preset_id": "black-sheer-lace-thighhigh",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/black-sheer-lace-thighhigh-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "black-sheer-lace-thighhigh",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/black-sheer-lace-thighhigh-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "white-opaque-ribbed-overknee",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/white-opaque-ribbed-overknee-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "white-opaque-ribbed-overknee",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/white-opaque-ribbed-overknee-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "diamond-fishnet-tights",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/diamond-fishnet-tights-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "diamond-fishnet-tights",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/diamond-fishnet-tights-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "gradient-sunset-thighhigh",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/gradient-sunset-thighhigh-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "gradient-sunset-thighhigh",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/gradient-sunset-thighhigh-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "back-seam-cuban-heel",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/back-seam-cuban-heel-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "back-seam-cuban-heel",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/back-seam-cuban-heel-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "argyle-knee-socks",
+      "style": "anime",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/argyle-knee-socks-anime.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    },
+    {
+      "preset_id": "argyle-knee-socks",
+      "style": "photo",
+      "origin": "official",
+      "model": "unknown (not exposed by the generation tool)",
+      "seed": "unknown (not exposed by the generation tool)",
+      "image_url": "examples/argyle-knee-socks-photo.webp",
+      "author": "Stocking Forge official example / Stocking Forge 官方示例",
+      "date": "2026-12-22",
+      "source_url": "https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md"
+    }
+  ]
+}

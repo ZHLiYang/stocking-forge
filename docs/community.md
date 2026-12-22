@@ -96,3 +96,48 @@ state of the library:
   is not.
   元数据诚实也是政策的一部分：不要编造模型名、种子或测试结果。可以
   未实测，不能造假。
+
+## Tested Wall / 实测墙
+
+The preview site's Tested Wall is data-driven from
+[`docs/tested-wall.json`](tested-wall.json): each entry records
+`preset_id`, `style` (`anime`/`photo`), `origin`
+(`official`/`community`), `model`, `seed`, `image_url`, `author`,
+`date` and `source_url`. The initial entries are the six official
+example pairs from [examples/](../examples/README.md), badged as
+official examples — the generation tool did not expose a model name or
+seed, so both are recorded as unknown and are **not** copied into
+presets' `tested` fields. There are no community entries yet; the wall
+shows the collecting state honestly rather than fabricating submissions.
+
+预览站「实测墙」由 [`docs/tested-wall.json`](tested-wall.json) 数据驱动：
+每条记录含 `preset_id`、`style`（anime/photo）、`origin`
+（official/community）、`model`、`seed`、`image_url`、`author`、`date`、
+`source_url`。初始条目是 [examples/](../examples/README.md) 的 6 对官方
+示例，明确标记为官方示例——生成工具未暴露模型名与种子，如实记为未知，
+且**不**写入预设的 `tested` 字段。目前尚无社区投稿，墙上如实显示征集
+状态，不编造投稿。
+
+Adding a reviewed community entry / 新增社区投稿流程：
+
+1. Submission via [Discussion #1](https://github.com/ZHLiYang/stocking-forge/discussions/1)
+   or good-first-issues
+   [#2](https://github.com/ZHLiYang/stocking-forge/issues/2) /
+   [#3](https://github.com/ZHLiYang/stocking-forge/issues/3) /
+   [#4](https://github.com/ZHLiYang/stocking-forge/issues/4), with image,
+   real model name, real seed and author credit, licensed CC BY 4.0.
+   经 Discussion #1 或新手任务 #2–#4 投稿，附图片、真实模型名、真实
+   种子与作者署名，CC BY 4.0 授权。
+2. Maintainer review (content policy + honest, complete metadata).
+   维护者审核（内容政策+元数据如实完整）。
+3. Save the image under `examples/` (preferred) or keep a stable
+   external URL; append an entry with `origin: "community"` to
+   `docs/tested-wall.json`. 图片存入 `examples/`（优先）或保留稳定
+   外链；在 `docs/tested-wall.json` 追加 `origin: "community"` 条目。
+4. Backfill the preset's `tested` array in
+   `skills/stocking-forge/assets/presets.json` (only when model + seed
+   are real). 回填该预设在 presets.json 中的 `tested`（仅当模型+种子
+   为真实值）。
+5. Rebuild the preview site so `index.html` embeds the new entries,
+   validate, commit and upload. 重新构建预览站使 `index.html` 内嵌新
+   条目，验证后提交上传。
