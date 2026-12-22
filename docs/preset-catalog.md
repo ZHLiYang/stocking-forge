@@ -1,6 +1,6 @@
 # Preset Catalog / 预设目录
 
-59 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
+60 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
 All presets are untested design specs (`tested: []`) until a rendering with model + seed is reviewed in.
 
 | # | id | 中文名 | English name | 类型 type | 透度 opacity (denier) | 图案 pattern |
@@ -72,3 +72,4 @@ All presets are untested design specs (`tested: []`) until a rendering with mode
 - **Pattern 图案**: solid ×28, vertical rib ×4, horizontal stripe ×4, small diamond fishnet ×3, medium diamond fishnet ×2, gradient ×2, floral lace ×3, cable knit ×3, polka dot ×1, floral print ×1, vertical lettering along outer calf ×1, argyle ×2, large diamond fishnet ×1, mini heart ×1, plaid ×1, tonal star print ×1, mini bow print ×1
 - **Opacity 透度**: 透肤 ×20, 不透 ×20, 半透 ×7, 半哑光 ×7, 极透 ×1, 针织袜套不以丹尼尔计 ×4
 - **Denier range**: 5D–110D（针织袜套 leg warmers 不以丹尼尔计，适配器不输出 denier 措辞；其 spec.denier 仅作内部不透明度代理值）
+| 60 | `black-opaque-matte-pantyhose` | 黑色不透哑光连裤袜 | Black opaque matte pantyhose | pantyhose | 不透 (80D) | solid |
