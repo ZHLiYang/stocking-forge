@@ -518,5 +518,28 @@ class TestSeafoamGreenColour(unittest.TestCase):
         self.assertIn("80-denier opaque", positive)
 
 
+class TestMicroPolkaDot(unittest.TestCase):
+    SPEC = {
+        "type": "pantyhose", "length": "full-leg", "denier": 80,
+        "material": "matte nylon", "colour": "white with black micro dots",
+        "pattern": "micro polka dot", "trim": "plain waistband",
+        "seam": "none", "toe_heel": "reinforced toe", "fastening": "none",
+    }
+
+    def test_micro_polka_dot_anime_tags(self):
+        positive, negative = build_prompt.anime_prompt(self.SPEC)
+        self.assertIn("white_legwear", positive)
+        self.assertIn("black_polka_dots", positive)
+        self.assertIn("polka_dot_legwear", positive)
+        self.assertIn("opaque_legwear", positive)
+        self.assertIn("see-through_legwear", negative)
+
+    def test_micro_polka_dot_photo_phrase_keeps_scale(self):
+        positive, _ = build_prompt.photo_prompt(self.SPEC)
+        self.assertIn("white with black micro dots", positive)
+        self.assertIn("tiny micro polka dots", positive)
+        self.assertIn("80-denier opaque", positive)
+
+
 if __name__ == "__main__":
     unittest.main()
