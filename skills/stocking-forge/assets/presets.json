@@ -1157,5 +1157,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "burgundy-opaque-matte-pantyhose",
+    "name_en": "Burgundy opaque matte pantyhose",
+    "name_zh": "酒红色不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "burgundy, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
