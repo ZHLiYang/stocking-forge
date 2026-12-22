@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Preview site Trend Timeline / 趋势时间线: a bilingual `#timeline`
+  section on the preview page showing how the preset library
+  accumulated — every preset's entry date and the external trend
+  sources recorded when it was integrated, newest first, grouped by
+  date, with angle-category filters (fashion media / e-commerce /
+  AI-art community / cosplay-VTuber / seasonal / launch seed) and
+  per-entry `?preset=<id>` links. Data is parsed from the project
+  trend log at build time (dates, angle categories and source URLs
+  only); launch-day seed presets have no separately recorded source
+  link and are labelled as such, never given an invented source.
 - AI discoverability: `skills/stocking-forge/assets/presets.schema.json`,
   a JSON Schema (draft 2020-12) for `presets.json` — required fields, the
   10 taxonomy axes with descriptions, type/length enums and physically
