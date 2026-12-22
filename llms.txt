@@ -1,0 +1,47 @@
+# Stocking Forge
+
+> A structured Agent Skill for designing legwear — stockings, thigh-highs, pantyhose, tights, fishnets, knee-highs, ankle socks and leg warmers — and translating one design spec into anime-illustration and photorealistic fashion prompts. Original adult characters (18+) only.
+
+Stocking Forge describes a legwear design once with a bilingual (English/中文) 10-axis parameter system (type, length, denier, material, colour, pattern, trim, seam, toe/heel, fastening), then renders that same spec through per-model-family adapters: tag-style prompts for anime models (Illustrious / NoobAI / NovelAI style) and natural-language prompts for photoreal models (Flux / SDXL / GPT Image style), plus Midjourney notes. It ships a structured preset library (61 specs at the time of writing; see the catalog for the current count). Presets are untested seed specs until a `tested` entry records model, seed and test image — do not present them as tested.
+
+Install (skills CLI):
+
+```bash
+npx skills add ZHLiYang/stocking-forge
+```
+
+Use it when a user asks to design, describe, compare or generate stockings, hosiery, thigh-highs, pantyhose, tights, fishnets or legwear prompts; convert one legwear design between anime and photoreal style; or pick a preset by type, colour, pattern or denier. Do not use it for real-person likeness, minors or minor-looking characters, school-uniform framing, or copyrighted characters.
+
+CLI examples (from the repository root):
+
+```bash
+python3 scripts/build_prompt.py --list
+python3 scripts/build_prompt.py --search lace
+python3 scripts/build_prompt.py --preset black-sheer-lace-thighhigh --style anime
+python3 scripts/build_prompt.py --preset black-sheer-lace-thighhigh --style photo
+python3 scripts/build_prompt.py --random --seed 42
+```
+
+## Key files
+
+- [README](https://github.com/ZHLiYang/stocking-forge/blob/main/README.md): overview, quick start, status and content policy.
+- [中文 README](https://github.com/ZHLiYang/stocking-forge/blob/main/README.zh-CN.md): Chinese overview and quick start.
+- [SKILL.md](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/SKILL.md): agent instructions — workflow, output order and hard rules.
+- [Taxonomy](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/taxonomy.md): the 10-axis legwear parameter system (EN/中文).
+- [Preset catalog](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/preset-catalog.md): searchable table of every preset spec.
+- [presets.json](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/assets/presets.json): structured preset data (CC BY 4.0).
+- [FAQ](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/faq.md): denier guide, colour glossary and beginner questions.
+
+## Adapters
+
+- [Anime adapter](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/anime.md): tag order, shading and failure modes for anime models.
+- [Photoreal adapter](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/photoreal.md): fabric physics, light and sheer-fabric rules for photoreal models.
+- [Midjourney adapter](https://github.com/ZHLiYang/stocking-forge/blob/main/skills/stocking-forge/references/midjourney.md): natural-language scene prompts and parameters.
+- [build_prompt.py](https://github.com/ZHLiYang/stocking-forge/blob/main/scripts/build_prompt.py): deterministic preset-to-prompt CLI (`--list`, `--search`, `--preset`, `--random --seed`).
+
+## Optional
+
+- [Examples](https://github.com/ZHLiYang/stocking-forge/blob/main/examples/README.md): anime + photoreal example pairs with spec, prompts and provenance.
+- [Community](https://github.com/ZHLiYang/stocking-forge/blob/main/docs/community.md): preset submissions and monthly challenges.
+- [Contributing](https://github.com/ZHLiYang/stocking-forge/blob/main/CONTRIBUTING.md): how to submit a preset and the content policy in full.
+- [Changelog](https://github.com/ZHLiYang/stocking-forge/blob/main/CHANGELOG.md): release and unreleased changes.

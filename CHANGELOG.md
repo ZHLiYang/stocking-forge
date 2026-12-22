@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- AI discoverability: root `llms.txt` (one-line summary, install command,
+  CLI examples, key-file links, use / do-not-use boundaries) so AI
+  assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
 - Preset library grown 30 → 61 specs (latest:
