@@ -872,5 +872,24 @@
       "fastening": "stay-up silicone band"
     },
     "tested": []
+  },
+  {
+    "id": "charcoal-cable-knit-pantyhose",
+    "name_en": "Charcoal cable-knit pantyhose",
+    "name_zh": "炭灰色绞花针织连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 110,
+      "material": "cable-knit wool blend",
+      "colour": "charcoal",
+      "pattern": "cable knit",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
