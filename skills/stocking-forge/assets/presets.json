@@ -1290,5 +1290,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "black-white-checkered-thighhighs",
+    "name_en": "Black-and-white checkered thigh-highs",
+    "name_zh": "黑白棋盘格过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "black and white",
+      "pattern": "checkered",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
