@@ -1518,5 +1518,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "white-floral-lace-pantyhose",
+    "name_en": "White floral lace pantyhose",
+    "name_zh": "白色花卉蕾丝连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 30,
+      "material": "floral lace",
+      "colour": "white, cool undertone",
+      "pattern": "floral lace",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
