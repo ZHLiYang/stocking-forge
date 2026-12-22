@@ -1,0 +1,33 @@
+name: Preset submission / 提交预设
+description: Add a legwear design to the library. No Git needed.
+labels: ["preset"]
+body:
+  - type: input
+    id: name
+    attributes: {label: "Preset name (EN + 中文)", placeholder: "Black sheer lace-top thigh-highs / 黑色透肤蕾丝边过膝袜"}
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type / 类型
+      options: [pantyhose, thigh-highs, knee-highs, ankle socks, fishnet tights, garter stockings, leg warmers]
+    validations: {required: true}
+  - type: textarea
+    id: spec
+    attributes:
+      label: "Spec / 参数（denier, material, colour, pattern, trim, seam...）"
+      description: "Use the taxonomy axes. Fill what you know; maintainers help with the rest."
+    validations: {required: true}
+  - type: textarea
+    id: tested
+    attributes:
+      label: "Tested rendering / 测试图"
+      description: "Drag in one test image. Note model + seed. Original adult character only (18+); no minors or minor-looking characters, no school-uniform framing, no explicit content."
+    validations: {required: true}
+  - type: checkboxes
+    id: policy
+    attributes:
+      label: Content policy
+      options:
+        - label: "Original adult character (18+); no minors or minor-looking characters; no school-uniform framing; no real-person likeness without consent; no copyrighted character; no explicit content. I license this preset under CC BY 4.0 with my GitHub name as attribution."
+          required: true

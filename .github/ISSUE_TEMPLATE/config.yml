@@ -1,0 +1,7 @@
+# Blank issues are disabled so submissions carry the metadata the library
+# needs (spec, test image, model + seed, content-policy confirmation).
+# Questions and challenge entries belong in Discussions once it is enabled
+# on the repository (Settings -> General -> Features -> Discussions);
+# until then, use the preset submission form or open a preset issue and
+# say it is a question.
+blank_issues_enabled: false
