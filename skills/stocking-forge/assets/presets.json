@@ -1252,5 +1252,24 @@
       "fastening": "stay-up silicone band"
     },
     "tested": []
+  },
+  {
+    "id": "cream-ribbed-knee-socks",
+    "name_en": "Cream ribbed knee socks",
+    "name_zh": "奶油色罗纹中筒袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 100,
+      "material": "ribbed cotton knit",
+      "colour": "cream, warm undertone",
+      "pattern": "vertical rib",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
