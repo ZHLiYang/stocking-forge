@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Preview site "Preset of the Day / 每日一款": a daily rotating pick at
+  the top of the preview page, chosen deterministically from the visitor's
+  local date (FNV-1a hash of the date modulo the preset count — same preset
+  for everyone that day, changes automatically at midnight, no daily
+  redeploy). Shows the SVG schematic preview, key spec parameters, the
+  recorded trend-source links and date for that preset where available
+  (honest fallback text where none was recorded), an "open this preset"
+  button (`?preset=<id>`), and one-click anime/photoreal prompt copy.
+  Labelled as a rotating recommendation, not a sales ranking.
 - Preview site share cards: shareable URLs (`?preset=<id>` for presets,
   `?custom=type=…;length=…;…` with all 10 axes for custom specs, restored
   on open), copy-share-link button, canvas PNG share-card export
