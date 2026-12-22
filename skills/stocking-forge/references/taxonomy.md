@@ -14,7 +14,7 @@ welcome).
 | denier / opacity | 5D ultra-sheer, 15D sheer, 30D semi-sheer, 60D semi-opaque, 110D+ opaque | 极透 / 透肤 / 半透 / 半哑光 / 不透 |
 | material / finish | matte nylon, glossy/oil-shine, velvet, cotton, lace, mesh, ribbed knit, satin | 哑光 / 油亮 / 天鹅绒 / 棉 / 蕾丝 / 网眼 / 罗纹针织 / 缎面 |
 | colour | base colour + undertone (warm/cool), gradient, two-tone | 主色+冷暖、渐变、双色 |
-| pattern | solid, vertical stripe, polka dot, floral lace, diamond fishnet (small/medium/large), argyle, tattoo-print, lettering | 纯色 / 竖条 / 波点 / 花卉蕾丝 / 菱形网 / 菱格 / 印花 / 字母 |
+| pattern | solid, vertical stripe, polka dot, floral lace, diamond fishnet (small/medium/large), argyle, plaid, checkered, tattoo-print, lettering | 纯色 / 竖条 / 波点 / 花卉蕾丝 / 菱形网 / 菱格 / 格纹 / 棋盘格 / 印花 / 字母 |
 | trim / top band | plain band, lace top, scalloped edge, ribbon bow, frill, silicone stay-up band | 平口 / 蕾丝边 / 花边 / 蝴蝶结 / 荷叶边 / 硅胶防滑带 |
 | seam | none, back seam, side seam | 无缝 / 后竖线 / 侧线 |
 | toe / heel | sheer toe, reinforced toe, Cuban heel, contrast heel | 透趾 / 加固趾 / 古巴跟 / 撞色跟 |

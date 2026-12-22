@@ -66,7 +66,7 @@ standard terms.
   `ribbed_legwear`, `cable_knit_legwear`, `knit_legwear`,
   `velvet_legwear`, `text_print_legwear`, `tattoo_print_legwear`,
   `heart_print_legwear`, `star_print_legwear`, `bow_print_legwear`,
-  `plaid_legwear`
+  `plaid_legwear`, `checkered_legwear`
 - Opacity tiers: `semi-sheer_legwear`, `semi-opaque_legwear`,
   `see-through_legwear`
 - Trim/fastening/toe-heel: `lace-trimmed_legwear`, `scalloped_edge`,
