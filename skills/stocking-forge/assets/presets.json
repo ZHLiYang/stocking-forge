@@ -1,0 +1,572 @@
+[
+  {
+    "author": "maintainer",
+    "id": "black-sheer-lace-thighhigh",
+    "name_en": "Black sheer lace-top thigh-highs",
+    "name_zh": "黑色透肤蕾丝边过膝袜",
+    "spec": {
+      "colour": "black, cool undertone",
+      "denier": 15,
+      "fastening": "stay-up silicone band",
+      "length": "mid-thigh",
+      "material": "matte nylon",
+      "pattern": "solid",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "trim": "floral lace top band",
+      "type": "thigh-highs"
+    },
+    "tested": []
+  },
+  {
+    "author": "maintainer",
+    "id": "white-opaque-ribbed-overknee",
+    "name_en": "White opaque ribbed over-knee socks",
+    "name_zh": "白色不透罗纹过膝袜",
+    "spec": {
+      "colour": "warm white",
+      "denier": 110,
+      "fastening": "none",
+      "length": "over-knee",
+      "material": "ribbed cotton knit",
+      "pattern": "vertical rib",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "trim": "plain elastic band",
+      "type": "thigh-highs"
+    },
+    "tested": []
+  },
+  {
+    "author": "maintainer",
+    "id": "nude-ultra-sheer-pantyhose",
+    "name_en": "Nude ultra-sheer pantyhose",
+    "name_zh": "肤色极透连裤袜",
+    "spec": {
+      "colour": "nude, matched to skin tone",
+      "denier": 5,
+      "fastening": "none",
+      "length": "full-leg",
+      "material": "matte nylon",
+      "pattern": "solid",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "trim": "none",
+      "type": "pantyhose"
+    },
+    "tested": []
+  },
+  {
+    "author": "maintainer",
+    "id": "diamond-fishnet-tights",
+    "name_en": "Medium diamond fishnet tights",
+    "name_zh": "中号菱形网袜",
+    "spec": {
+      "colour": "black",
+      "denier": 30,
+      "fastening": "none",
+      "length": "full-leg",
+      "material": "mesh",
+      "pattern": "medium diamond fishnet",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "trim": "plain waistband",
+      "type": "fishnet tights"
+    },
+    "tested": []
+  },
+  {
+    "author": "maintainer",
+    "id": "back-seam-cuban-heel",
+    "name_en": "Back-seam stockings with Cuban heel",
+    "name_zh": "后竖线古巴跟复古袜",
+    "spec": {
+      "colour": "black",
+      "denier": 15,
+      "fastening": "garter straps",
+      "length": "mid-thigh",
+      "material": "matte nylon",
+      "pattern": "solid",
+      "seam": "back seam",
+      "toe_heel": "Cuban heel",
+      "trim": "plain band",
+      "type": "garter stockings"
+    },
+    "tested": []
+  },
+  {
+    "author": "maintainer",
+    "id": "gradient-sunset-thighhigh",
+    "name_en": "Sunset gradient thigh-highs",
+    "name_zh": "落日渐变过膝袜",
+    "spec": {
+      "colour": "gradient, deep violet at top to warm orange at ankle",
+      "denier": 60,
+      "fastening": "stay-up silicone band",
+      "length": "mid-thigh",
+      "material": "matte nylon",
+      "pattern": "gradient",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "trim": "plain band",
+      "type": "thigh-highs"
+    },
+    "tested": []
+  },
+  {
+    "id": "coffee-sheer-glossy-pantyhose",
+    "name_en": "Coffee sheer glossy pantyhose",
+    "name_zh": "咖啡色透肤油亮连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 15,
+      "material": "glossy nylon",
+      "colour": "coffee brown, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "grey-opaque-matte-pantyhose",
+    "name_en": "Charcoal grey opaque matte pantyhose",
+    "name_zh": "炭灰色不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 110,
+      "material": "matte nylon",
+      "colour": "charcoal grey",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "burgundy-semi-sheer-velvet-pantyhose",
+    "name_en": "Burgundy semi-sheer velvet-touch pantyhose",
+    "name_zh": "酒红色半透天鹅绒感连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 30,
+      "material": "velvet-touch nylon",
+      "colour": "burgundy, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "polka-dot-sheer-pantyhose",
+    "name_en": "Polka-dot sheer pantyhose",
+    "name_zh": "波点透肤连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "sheer black with white dots",
+      "pattern": "polka dot",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "floral-print-sheer-pantyhose",
+    "name_en": "Floral-print sheer pantyhose",
+    "name_zh": "花卉印花透肤连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "nude base with muted rose floral print",
+      "pattern": "floral print",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "navy-striped-thighhigh",
+    "name_en": "Navy striped thigh-highs",
+    "name_zh": "藏青色条纹过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 60,
+      "material": "cotton knit",
+      "colour": "navy with white top stripes",
+      "pattern": "horizontal stripe",
+      "trim": "ribbed elastic band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "pink-lace-ribbon-thighhigh",
+    "name_en": "Pastel pink lace-ribbon thigh-highs",
+    "name_zh": "粉色蕾丝蝴蝶结过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 30,
+      "material": "matte nylon",
+      "colour": "pastel pink",
+      "pattern": "solid",
+      "trim": "lace top band with satin ribbon bow",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "ivory-floral-lace-thighhigh",
+    "name_en": "Ivory floral lace thigh-highs",
+    "name_zh": "象牙白花卉蕾丝过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 40,
+      "material": "floral lace",
+      "colour": "ivory white",
+      "pattern": "floral lace",
+      "trim": "scalloped lace edge",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "emerald-velvet-thighhigh",
+    "name_en": "Emerald velvet thigh-highs",
+    "name_zh": "翡翠绿天鹅绒过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 90,
+      "material": "velvet",
+      "colour": "emerald green",
+      "pattern": "solid",
+      "trim": "plain velvet band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "lettering-side-thighhigh",
+    "name_en": "Side-lettering thigh-highs",
+    "name_zh": "侧边字母过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 50,
+      "material": "matte nylon",
+      "colour": "white with black lettering",
+      "pattern": "vertical lettering along outer calf",
+      "trim": "plain band",
+      "seam": "side seam",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "mustard-ribbed-knee-socks",
+    "name_en": "Mustard ribbed knee socks",
+    "name_zh": "芥末黄罗纹中筒袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 100,
+      "material": "ribbed cotton knit",
+      "colour": "mustard yellow",
+      "pattern": "vertical rib",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "argyle-knee-socks",
+    "name_en": "Argyle knee socks",
+    "name_zh": "菱格纹中筒袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 80,
+      "material": "cotton knit",
+      "colour": "cream, navy and burgundy",
+      "pattern": "argyle",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "sheer-black-scallop-knee-highs",
+    "name_en": "Sheer black scallop-edge knee-highs",
+    "name_zh": "黑色透肤花边中筒袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 15,
+      "material": "matte nylon",
+      "colour": "black, cool undertone",
+      "pattern": "solid",
+      "trim": "scalloped lace edge",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "white-lace-ankle-socks",
+    "name_en": "White lace-frill ankle socks",
+    "name_zh": "白色蕾丝花边短袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "ankle socks",
+      "length": "ankle",
+      "denier": 60,
+      "material": "cotton knit with lace",
+      "colour": "warm white",
+      "pattern": "solid",
+      "trim": "lace frill cuff",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "pastel-striped-ankle-socks",
+    "name_en": "Pastel striped ankle socks",
+    "name_zh": "粉彩条纹短袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "ankle socks",
+      "length": "ankle",
+      "denier": 70,
+      "material": "cotton knit",
+      "colour": "pastel pink, mint and lavender stripes",
+      "pattern": "horizontal stripe",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "blush-satin-bow-ankle-socks",
+    "name_en": "Blush satin-bow ankle socks",
+    "name_zh": "腮红粉缎面蝴蝶结短袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "ankle socks",
+      "length": "ankle",
+      "denier": 50,
+      "material": "cotton knit with satin trim",
+      "colour": "blush pink",
+      "pattern": "solid",
+      "trim": "satin ribbon bow at ankle",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "small-mesh-fishnet-thighhigh",
+    "name_en": "Small-mesh fishnet thigh-highs",
+    "name_zh": "小网眼过膝网袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 20,
+      "material": "mesh",
+      "colour": "black",
+      "pattern": "small diamond fishnet",
+      "trim": "lace top band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
+  },
+  {
+    "id": "nude-fishnet-pantyhose",
+    "name_en": "Nude fishnet pantyhose",
+    "name_zh": "肤色网袜连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "fishnet tights",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "mesh",
+      "colour": "nude, matched to skin tone",
+      "pattern": "medium diamond fishnet",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "white-large-diamond-fishnet-tights",
+    "name_en": "White large-diamond fishnet tights",
+    "name_zh": "白色大菱形网袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "fishnet tights",
+      "length": "full-leg",
+      "denier": 30,
+      "material": "mesh",
+      "colour": "warm white",
+      "pattern": "large diamond fishnet",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "ivory-satin-garter-stockings",
+    "name_en": "Ivory satin-finish garter stockings",
+    "name_zh": "象牙白缎面吊带袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "garter stockings",
+      "length": "mid-thigh",
+      "denier": 20,
+      "material": "satin-finish nylon",
+      "colour": "ivory white",
+      "pattern": "solid",
+      "trim": "floral lace top band",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "garter straps"
+    },
+    "tested": []
+  },
+  {
+    "id": "red-seam-garter-stockings",
+    "name_en": "Nude garter stockings with red back seam",
+    "name_zh": "肤色红后竖线吊带袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "garter stockings",
+      "length": "mid-thigh",
+      "denier": 15,
+      "material": "matte nylon",
+      "colour": "nude with red seam",
+      "pattern": "solid",
+      "trim": "plain band",
+      "seam": "back seam",
+      "toe_heel": "contrast heel",
+      "fastening": "garter straps"
+    },
+    "tested": []
+  },
+  {
+    "id": "cream-cable-knit-leg-warmers",
+    "name_en": "Cream cable-knit leg warmers",
+    "name_zh": "奶油色绞花针织袜套",
+    "author": "maintainer",
+    "spec": {
+      "type": "leg warmers",
+      "length": "calf",
+      "denier": 200,
+      "material": "cable-knit wool blend",
+      "colour": "cream",
+      "pattern": "cable knit",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "none (open foot)",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "grey-ribbed-leg-warmers",
+    "name_en": "Heather grey ribbed leg warmers",
+    "name_zh": "花灰色罗纹袜套",
+    "author": "maintainer",
+    "spec": {
+      "type": "leg warmers",
+      "length": "calf",
+      "denier": 150,
+      "material": "ribbed knit",
+      "colour": "heather grey",
+      "pattern": "vertical rib",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "none (open foot)",
+      "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "pastel-gradient-leg-warmers",
+    "name_en": "Pastel gradient leg warmers",
+    "name_zh": "粉彩渐变袜套",
+    "author": "maintainer",
+    "spec": {
+      "type": "leg warmers",
+      "length": "calf",
+      "denier": 120,
+      "material": "fluffy knit",
+      "colour": "gradient, pastel pink to lavender",
+      "pattern": "gradient",
+      "trim": "ribbed cuff",
+      "seam": "none",
+      "toe_heel": "none (open foot)",
+      "fastening": "none"
+    },
+    "tested": []
+  }
+]
