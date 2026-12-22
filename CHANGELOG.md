@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Preview site challenge entry point / 挑战投稿入口: a bilingual
+  Challenge #1 section ("One design, two renderings") on the preview page —
+  three-step how-to, rules from `docs/community.md` (original adult
+  characters 18+, no copyrighted characters or real-person likeness,
+  CC BY 4.0, winning presets merged with permanent credit), direct link
+  to Discussion #1, plus good-first-issues and CONTRIBUTING links. An
+  entry-template helper follows the selected preset (or custom spec) and
+  generates paste-ready entry text with the preset id / spec JSON, both
+  anime and photoreal prompts, and honest model/seed/credit placeholders
+  to fill with real values.
 - Preview site "Preset of the Day / 每日一款": a daily rotating pick at
   the top of the preview page, chosen deterministically from the visitor's
   local date (FNV-1a hash of the date modulo the preset count — same preset
