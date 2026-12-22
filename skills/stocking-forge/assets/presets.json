@@ -1328,5 +1328,24 @@
       "fastening": "none"
     },
     "tested": []
+    },
+  {
+    "id": "white-satin-bow-thighhighs",
+    "name_en": "White opaque satin-bow thigh-highs",
+    "name_zh": "白色不透缎面蝴蝶结过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "white, cool undertone",
+      "pattern": "solid",
+      "trim": "plain band with satin ribbon bow",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
