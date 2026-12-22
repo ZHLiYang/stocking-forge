@@ -1043,5 +1043,24 @@
       "fastening": "stay-up silicone band"
     },
     "tested": []
+  },
+  {
+    "id": "chocolate-mini-bow-sheer-pantyhose",
+    "name_en": "Chocolate mini bow-print sheer pantyhose",
+    "name_zh": "巧克力棕迷你蝴蝶结印花透肤连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "chocolate, warm undertone",
+      "pattern": "mini bow print",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
