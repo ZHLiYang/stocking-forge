@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Preview site Taxonomy Standard / 参数标准页: a bilingual
+  `#taxonomy` section on the preview page visualising the 10-axis
+  parameter system from `skills/stocking-forge/references/taxonomy.md` —
+  per-axis cards (EN/中文 meaning, example values) with the current
+  library's real value distribution counted from `presets.json` at build
+  time (clicking a value filters the preset list by that axis), a denier
+  visual guide (5D/15D/30D/60D/110D+ opacity tiers, schematic), the
+  16-colour EN/中文 glossary with schematic swatches (click to filter by
+  colour keyword), pattern swatches, and a copyable CC BY 4.0 citation
+  with links to `taxonomy.md` / `SKILL.md`.
 - Preview site Tested Wall / 实测墙: data-driven wall section on the
   preview page, sourced from the new `docs/tested-wall.json` (schema and
   maintenance flow documented in its `_about` field and
