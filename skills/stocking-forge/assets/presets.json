@@ -1005,5 +1005,24 @@
       "fastening": "stay-up silicone band"
     },
     "tested": []
+  },
+  {
+    "id": "black-tonal-star-sheer-pantyhose",
+    "name_en": "Black tonal star-print sheer pantyhose",
+    "name_zh": "黑色同色星星印花透肤连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 15,
+      "material": "matte nylon",
+      "colour": "black, cool undertone",
+      "pattern": "tonal star print",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
