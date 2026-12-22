@@ -14,12 +14,18 @@ degrade gracefully instead of breaking the adapter.
 
 Usage:
     python3 scripts/build_prompt.py --list
+    python3 scripts/build_prompt.py --list --type pantyhose
+    python3 scripts/build_prompt.py --search lace
+    python3 scripts/build_prompt.py --search 蕾丝
     python3 scripts/build_prompt.py --preset black-sheer-lace-thighhigh --style anime
     python3 scripts/build_prompt.py --preset black-sheer-lace-thighhigh --style photo --format json
+    python3 scripts/build_prompt.py --random --style anime
+    python3 scripts/build_prompt.py --random --seed 42 --format json
 """
 import argparse
 import json
 import pathlib
+import random
 import re
 import sys
 
@@ -504,33 +510,145 @@ def build(preset, style):
     return anime_prompt(spec) if style == "anime" else photo_prompt(spec)
 
 
+def available_types(presets):
+    """Sorted distinct spec types present in the library."""
+    return sorted({str(p["spec"]["type"]) for p in presets})
+
+
+def _normalise_type(value):
+    """'fishnet-tights' / 'fishnet_tights' / 'Fishnet Tights' -> one form."""
+    return re.sub(r"[\s\-_]+", " ", str(value).lower()).strip()
+
+
+def filter_by_type(presets, type_name):
+    """Presets whose spec type matches (hyphen/space/case-insensitive)."""
+    wanted = _normalise_type(type_name)
+    return [p for p in presets
+            if _normalise_type(p["spec"]["type"]) == wanted]
+
+
+def search_presets(presets, keyword):
+    """Substring match (case-insensitive) on id / English / Chinese name."""
+    needle = str(keyword).lower()
+    return [p for p in presets
+            if needle in p["id"].lower()
+            or needle in p["name_en"].lower()
+            or needle in p["name_zh"].lower()]
+
+
+def pick_random(presets, seed=None):
+    """One preset at random; a given seed always picks the same preset."""
+    return random.Random(seed).choice(presets)
+
+
+def print_listing(presets, fmt):
+    if fmt == "json":
+        print(json.dumps(
+            [{"id": p["id"], "name_en": p["name_en"],
+              "name_zh": p["name_zh"]} for p in presets],
+            ensure_ascii=False, indent=2))
+    else:
+        for p in presets:
+            print(f"{p['id']}\t{p['name_en']}\t{p['name_zh']}")
+
+
+def print_preset(preset, style, fmt):
+    """Print one preset in one track, or both tracks when style is None."""
+    if style is None:
+        tracks = {s: build(preset, s) for s in ("anime", "photo")}
+        if fmt == "json":
+            print(json.dumps({
+                "preset": preset["id"],
+                "name_en": preset["name_en"],
+                "name_zh": preset["name_zh"],
+                "anime": {"positive": tracks["anime"][0],
+                          "negative": tracks["anime"][1]},
+                "photo": {"positive": tracks["photo"][0],
+                          "negative": tracks["photo"][1]},
+                "spec": preset["spec"],
+            }, ensure_ascii=False, indent=2))
+        else:
+            for s in ("anime", "photo"):
+                positive, negative = tracks[s]
+                print(f"[{s}] {preset['name_en']} / {preset['name_zh']}")
+                print("POSITIVE:", positive)
+                print("NEGATIVE:", negative)
+        return
+    positive, negative = build(preset, style)
+    if fmt == "json":
+        print(json.dumps({
+            "preset": preset["id"],
+            "name_en": preset["name_en"],
+            "name_zh": preset["name_zh"],
+            "style": style,
+            "positive": positive,
+            "negative": negative,
+            "spec": preset["spec"],
+        }, ensure_ascii=False, indent=2))
+    else:
+        print(f"[{style}] {preset['name_en']} / {preset['name_zh']}")
+        print("POSITIVE:", positive)
+        print("NEGATIVE:", negative)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="Translate a Stocking Forge preset into a model-ready prompt.")
     ap.add_argument("--list", action="store_true",
                     help="list all preset ids with English/Chinese names")
+    ap.add_argument("--type", dest="type_name", metavar="TYPE",
+                    help="with --list/--search, only show this legwear type "
+                         "(e.g. pantyhose, thigh-highs, fishnet-tights)")
+    ap.add_argument("--search", metavar="KEYWORD",
+                    help="list presets whose id or English/Chinese name "
+                         "contains KEYWORD")
     ap.add_argument("--preset", help="preset id (see --list)")
+    ap.add_argument("--random", action="store_true",
+                    help="pick a random preset (both tracks unless "
+                         "--style is given)")
+    ap.add_argument("--seed", type=int, metavar="N",
+                    help="with --random, make the pick reproducible")
     ap.add_argument("--style", choices=["anime", "photo"],
                     help="rendering track")
     ap.add_argument("--format", choices=["text", "json"], default="text",
                     help="output format (default: text)")
     args = ap.parse_args(argv)
 
+    if args.seed is not None and not args.random:
+        ap.error("--seed only makes sense together with --random")
+    if args.random and args.preset:
+        ap.error("--random and --preset cannot be combined")
+
     presets = load_presets()
 
-    if args.list:
-        if args.format == "json":
-            print(json.dumps(
-                [{"id": p["id"], "name_en": p["name_en"],
-                  "name_zh": p["name_zh"]} for p in presets],
-                ensure_ascii=False, indent=2))
-        else:
-            for p in presets:
-                print(f"{p['id']}\t{p['name_en']}\t{p['name_zh']}")
+    if args.list or args.search is not None or args.type_name:
+        selected = presets
+        if args.type_name:
+            selected = filter_by_type(selected, args.type_name)
+            if not selected:
+                print(f"unknown type: {args.type_name}", file=sys.stderr)
+                print("available types:", file=sys.stderr)
+                for type_name in available_types(presets):
+                    print(f"  {type_name}", file=sys.stderr)
+                return 1
+        if args.search is not None:
+            selected = search_presets(selected, args.search)
+            if not selected:
+                print(f"no presets match {args.search!r} / "
+                      f"没有匹配「{args.search}」的预设，"
+                      "试试 --list 查看全部", file=sys.stderr)
+                return 1
+        print_listing(selected, args.format)
+        return 0
+
+    if args.random:
+        print_preset(pick_random(presets, args.seed),
+                     args.style, args.format)
         return 0
 
     if not args.preset or not args.style:
-        ap.error("--preset and --style are required unless --list is given")
+        ap.error("--preset and --style are required unless --list, "
+                 "--search or --random is given")
 
     by_id = {p["id"]: p for p in presets}
     if args.preset not in by_id:
@@ -540,23 +658,7 @@ def main(argv=None):
             print(f"  {preset_id}", file=sys.stderr)
         return 1
 
-    preset = by_id[args.preset]
-    positive, negative = build(preset, args.style)
-
-    if args.format == "json":
-        print(json.dumps({
-            "preset": preset["id"],
-            "name_en": preset["name_en"],
-            "name_zh": preset["name_zh"],
-            "style": args.style,
-            "positive": positive,
-            "negative": negative,
-            "spec": preset["spec"],
-        }, ensure_ascii=False, indent=2))
-    else:
-        print(f"[{args.style}] {preset['name_en']} / {preset['name_zh']}")
-        print("POSITIVE:", positive)
-        print("NEGATIVE:", negative)
+    print_preset(by_id[args.preset], args.style, args.format)
     return 0
 
 
