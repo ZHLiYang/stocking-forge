@@ -31,7 +31,7 @@ Prompt lists are copied in a day. This project is built on four assets that comp
 
 1. **A taxonomy** — a bilingual (EN/中文) parameter system for legwear, with a few anime-community terms noted where relevant. See `skills/stocking-forge/references/taxonomy.md`.
 2. **Cross-model adapters** — the same preset translated per model family (tag style for anime, natural language for photoreal), including negative prompts and known failure modes. Adapter rules are still being validated against real models; see Status below.
-3. **A preset seed library** — 61 structured preset specs (catalog: [docs/preset-catalog.md](docs/preset-catalog.md)); a preset only earns a `tested` entry with model, seed and test image recorded, reviewed against a quality rubric.
+3. **A preset seed library** — 62 structured preset specs (catalog: [docs/preset-catalog.md](docs/preset-catalog.md)); a preset only earns a `tested` entry with model, seed and test image recorded, reviewed against a quality rubric.
 4. **A contributor flywheel (roadmap)** — presets can already be submitted through a web form (no Git needed) with permanent author credit; monthly theme challenges are planned, see [docs/community.md](docs/community.md).
 
 ## Quick start
@@ -71,7 +71,7 @@ skills/stocking-forge/
   assets/presets.json       # preset seed library (structured data)
 scripts/build_prompt.py     # deterministic preset -> prompt translator
 examples/                   # example renderings with spec, prompts, provenance
-docs/preset-catalog.md      # catalog of the 61 seed preset specs
+docs/preset-catalog.md      # catalog of the 62 seed preset specs
 docs/community.md           # monthly challenge + how to take part
 tests/                      # adapter tests (python3 -m unittest discover -s tests)
 ```
@@ -81,10 +81,10 @@ tests/                      # adapter tests (python3 -m unittest discover -s tes
 Honest state of the project:
 
 - **Have:** the parameter taxonomy, cross-model adapters (anime + photoreal),
-  61 structured preset specs, and six example pairs (anime + photoreal,
+  62 structured preset specs, and six example pairs (anime + photoreal,
   generated without an available seed — provenance in
   [examples/](examples/README.md)).
-- **Not yet:** the 61 seed specs are **untested** (`tested` is empty until a
+- **Not yet:** the 62 seed specs are **untested** (`tested` is empty until a
   rendering with model + seed is recorded); adapter output has not yet been
   validated end-to-end on Illustrious/NoobAI/NovelAI/Flux/SDXL.
 - **Roadmap:** fill in tested entries preset by preset, grow the gallery,

@@ -7,9 +7,10 @@
   assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 61 specs (latest:
-  `black-sheer-matte-pantyhose`, from fall/winter 2026 sheer black
-  hosiery trend (20D matte as the season staple); previous:
+- Preset library grown 30 → 62 specs (latest:
+  `burgundy-opaque-matte-pantyhose`, from autumn/winter 2026 burgundy
+  statement-colour hosiery trend (opaque 40–80D as the wearable band);
+  previous: `black-sheer-matte-pantyhose`,
   `black-opaque-matte-pantyhose`, `mustard-sheer-matte-pantyhose`,
   `white-opaque-matte-thighhighs`,
   `cream-opaque-matte-pantyhose`, `chocolate-mini-bow-sheer-pantyhose`,
