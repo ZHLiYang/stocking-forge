@@ -1138,7 +1138,7 @@
       "fastening": "none"
     },
     "tested": []
-    },
+  },
   {
     "id": "black-sheer-matte-pantyhose",
     "name_en": "Black sheer matte pantyhose",
@@ -1174,6 +1174,25 @@
       "seam": "none",
       "toe_heel": "reinforced toe",
       "fastening": "none"
+    },
+    "tested": []
+  },
+  {
+    "id": "black-opaque-matte-thighhighs",
+    "name_en": "Black opaque matte thigh-highs",
+    "name_zh": "黑色不透哑光过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "black, neutral undertone",
+      "pattern": "solid",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
     },
     "tested": []
   }
