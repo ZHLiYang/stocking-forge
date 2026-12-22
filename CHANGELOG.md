@@ -70,11 +70,10 @@
   assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 78 specs (latest:
-  `white-micro-polka-dot-opaque-pantyhose`, from fall/winter 2026
-  patterned-tights coverage of white micro polka-dot tights; the
-  photoreal adapter now keeps the micro dot scale in its pattern phrase;
-  previous: `tomato-red-sheer-matte-pantyhose`, `seafoam-green-opaque-matte-pantyhose`, `nude-sheer-matte-knee-highs`, `icy-blue-opaque-matte-pantyhose`, `plum-opaque-matte-pantyhose`, `black-sheer-matte-knee-highs`, `white-satin-bow-thighhighs`,
+- Preset library grown 30 → 79 specs (latest:
+  `cobalt-blue-floral-lace-pantyhose`, from winter 2026 coloured-tights
+  coverage of blue floral lace tights and daytime-lace hosiery guidance;
+  previous: `white-micro-polka-dot-opaque-pantyhose`, `tomato-red-sheer-matte-pantyhose`, `seafoam-green-opaque-matte-pantyhose`, `nude-sheer-matte-knee-highs`, `icy-blue-opaque-matte-pantyhose`, `plum-opaque-matte-pantyhose`, `black-sheer-matte-knee-highs`, `white-satin-bow-thighhighs`,
   `lavender-sheer-matte-pantyhose`, `black-white-checkered-thighhighs`,
   `chocolate-sheer-matte-pantyhose`,
   `cream-ribbed-knee-socks`,
