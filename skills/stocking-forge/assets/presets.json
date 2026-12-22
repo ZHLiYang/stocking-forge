@@ -815,5 +815,24 @@
       "fastening": "stay-up silicone band"
     },
     "tested": []
+  },
+  {
+    "id": "olive-sheer-matte-pantyhose",
+    "name_en": "Olive sheer matte pantyhose",
+    "name_zh": "橄榄绿透肤哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 15,
+      "material": "matte nylon",
+      "colour": "olive, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
