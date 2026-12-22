@@ -25,6 +25,8 @@ models and styles.
    - Anime -> follow `references/anime.md` (tag order, shading, lineart).
    - Photoreal -> follow `references/photoreal.md` (fabric physics, light,
      skin showing through sheer fabric).
+   - Midjourney -> follow `references/midjourney.md` (natural-language
+     scene prompt plus `--` parameters, denier as appearance words).
    - If the user wants both, produce both from the *same* spec so the design
      is recognisably identical.
 4. **Output, in this order:**
