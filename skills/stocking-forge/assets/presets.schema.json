@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/ZHLiYang/stocking-forge/main/skills/stocking-forge/assets/presets.schema.json",
+  "title": "Stocking Forge preset library",
+  "description": "Structured legwear design presets. Each preset is one design described once with the 10-axis taxonomy (type/length/denier/material/colour/pattern/trim/seam/toe_heel/fastening), renderable to anime and photoreal prompts. Presets are untested seed specs until a tested entry records track, model, seed and image; an empty tested list means untested, never fabricate entries. Id uniqueness and tested-image existence are checked by scripts/validate_presets.py, which also verifies this schema stays in sync with its rules.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "#/$defs/preset"
+  },
+  "$defs": {
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_en",
+        "name_zh",
+        "author",
+        "spec",
+        "tested"
+      ],
+      "properties": {
+        "id": {
+          "description": "Unique kebab-case preset id.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name_en": {
+          "description": "English display name.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "name_zh": {
+          "description": "Chinese display name.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "author": {
+          "description": "Preset author / contributor credit, kept permanently.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "spec": {
+          "$ref": "#/$defs/spec"
+        },
+        "tested": {
+          "description": "Recorded test renderings; empty list = untested seed spec.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testedEntry"
+          }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "length",
+        "denier",
+        "material",
+        "colour",
+        "pattern",
+        "trim",
+        "seam",
+        "toe_heel",
+        "fastening"
+      ],
+      "properties": {
+        "type": {
+          "description": "Legwear garment type; must pair with a physically consistent length (see allOf rules).",
+          "type": "string",
+          "enum": [
+            "ankle socks",
+            "fishnet stockings",
+            "fishnet tights",
+            "garter stockings",
+            "knee-highs",
+            "leg warmers",
+            "pantyhose",
+            "socks",
+            "stockings",
+            "thigh-highs",
+            "tights"
+          ]
+        },
+        "length": {
+          "description": "Where the garment ends on the leg.",
+          "type": "string",
+          "enum": [
+            "ankle",
+            "below-knee",
+            "calf",
+            "full-leg",
+            "mid-thigh",
+            "over-knee"
+          ]
+        },
+        "denier": {
+          "description": "Fabric weight in denier; lower is sheerer. Positive integer, e.g. 15 sheer, 80 opaque.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "material": {
+          "description": "Fabric / finish, e.g. matte nylon, glossy nylon, ribbed cotton knit, velvet.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "colour": {
+          "description": "Main colour (and accent / undertone where relevant), free text kept consistent with pattern.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pattern": {
+          "description": "Pattern or solid, e.g. solid, polka dot, checkered, vertical rib.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "trim": {
+          "description": "Top band / cuff treatment, e.g. plain waistband, floral lace top band, ribbed cuff.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "seam": {
+          "description": "Seam placement, e.g. none, back seam, side seam.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "toe_heel": {
+          "description": "Toe / heel treatment, e.g. sheer toe, reinforced toe, Cuban heel.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fastening": {
+          "description": "How it stays up, e.g. none, stay-up silicone band, garter straps.",
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ankle socks"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "ankle"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fishnet stockings"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "mid-thigh",
+                  "over-knee"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fishnet tights"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "full-leg"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "garter stockings"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "mid-thigh",
+                  "over-knee"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "knee-highs"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "below-knee",
+                  "calf"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "leg warmers"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "below-knee",
+                  "calf"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "pantyhose"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "full-leg"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "socks"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "ankle",
+                  "below-knee",
+                  "calf"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "stockings"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "mid-thigh",
+                  "over-knee"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "thigh-highs"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "mid-thigh",
+                  "over-knee"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tights"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {
+                "enum": [
+                  "full-leg"
+                ]
+              }
+            },
+            "required": [
+              "length"
+            ]
+          }
+        }
+      ]
+    },
+    "testedEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "track",
+        "model",
+        "seed",
+        "image"
+      ],
+      "properties": {
+        "track": {
+          "description": "Rendering track.",
+          "type": "string",
+          "enum": [
+            "anime",
+            "photo"
+          ]
+        },
+        "model": {
+          "description": "Model actually used for the test rendering.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "seed": {
+          "description": "Seed actually used; integer, never invented.",
+          "type": "integer"
+        },
+        "image": {
+          "description": "Repo-relative path to the test image; must exist on disk.",
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  }
+}
