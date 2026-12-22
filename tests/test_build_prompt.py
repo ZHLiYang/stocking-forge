@@ -455,5 +455,26 @@ class TestRandomSearchAndTypeFilter(unittest.TestCase):
             self.assertIn(type_name, result.stderr)
 
 
+class TestCheckeredPattern(unittest.TestCase):
+    SPEC = {
+        "type": "thigh-highs", "length": "mid-thigh", "denier": 80,
+        "material": "matte nylon", "colour": "black and white",
+        "pattern": "checkered", "trim": "plain band", "seam": "none",
+        "toe_heel": "reinforced toe", "fastening": "stay-up silicone band",
+    }
+
+    def test_checkered_is_not_plaid_and_keeps_both_colours(self):
+        positive, _ = build_prompt.anime_prompt(self.SPEC)
+        for tag in ("checkered_legwear", "two-tone_legwear",
+                    "black_legwear", "white_legwear", "opaque_legwear"):
+            self.assertIn(tag, positive)
+        self.assertNotIn("plaid_legwear", positive)
+
+    def test_checkered_photo_phrase(self):
+        positive, _ = build_prompt.photo_prompt(self.SPEC)
+        self.assertIn("checkerboard squares", positive)
+        self.assertIn("black and white", positive)
+
+
 if __name__ == "__main__":
     unittest.main()
