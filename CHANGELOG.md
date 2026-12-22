@@ -1,8 +1,17 @@
 # Changelog
 
-## v0.1.0 — unreleased
+## Unreleased
 
-First public release candidate.
+- Gallery expanded to six anime+photoreal example pairs; README badges and
+  one-command install (`npx skills add ZHLiYang/stocking-forge`).
+- Preset library grown 30 → 40 specs.
+- CLI: `--random` (seedable), `--search`, `--list --type`.
+- Docs: denier visual guide, colour glossary, Midjourney adapter notes,
+  beginner FAQ.
+
+## v0.1.0 — 2026-12-22
+
+First public release.
 
 - Agent Skill (`skills/stocking-forge/SKILL.md`) for legwear design:
   one structured spec, anime and photoreal prompt tracks.
