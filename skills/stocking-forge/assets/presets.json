@@ -986,5 +986,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "navy-plaid-matte-thighhighs",
+    "name_en": "Navy plaid matte thigh-highs",
+    "name_zh": "藏青格纹哑光过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "navy, burgundy and cream",
+      "pattern": "plaid",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
