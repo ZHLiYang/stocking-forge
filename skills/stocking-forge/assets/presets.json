@@ -1404,5 +1404,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "nude-sheer-matte-knee-highs",
+    "name_en": "Nude sheer matte knee-highs",
+    "name_zh": "肤色透肤哑光中筒袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 15,
+      "material": "matte nylon",
+      "colour": "nude, matched to skin tone",
+      "pattern": "solid",
+      "trim": "plain elastic band",
+      "seam": "none",
+      "toe_heel": "sheer toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
