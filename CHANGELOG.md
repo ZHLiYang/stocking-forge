@@ -4,9 +4,10 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 58 specs (latest:
-  `white-opaque-matte-thighhighs`, from cosplay community legwear
-  tag data (white most-used, opaque 80D); previous:
+- Preset library grown 30 → 59 specs (latest:
+  `mustard-sheer-matte-pantyhose`, from fall/winter 2026 runway
+  hosiery coverage (gossamer mustard stockings); previous:
+  `white-opaque-matte-thighhighs`,
   `cream-opaque-matte-pantyhose`, `chocolate-mini-bow-sheer-pantyhose`,
   `pink-white-striped-thighhighs`,
   `black-tonal-star-sheer-pantyhose`,
