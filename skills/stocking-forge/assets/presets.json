@@ -777,5 +777,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "chocolate-brown-opaque-matte-pantyhose",
+    "name_en": "Chocolate brown opaque matte pantyhose",
+    "name_zh": "巧克力棕不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "chocolate brown, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
