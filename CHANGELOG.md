@@ -4,7 +4,8 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 40 specs.
+- Preset library grown 30 → 41 specs (latest: `plum-sheer-matte-pantyhose`,
+  from the fall-2026 coloured sheer hosiery trend; untested, `tested: []`).
 - CLI: `--random` (seedable), `--search`, `--list --type`.
 - Docs: denier visual guide, colour glossary, Midjourney adapter notes,
   beginner FAQ.
