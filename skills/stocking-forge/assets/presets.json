@@ -853,5 +853,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "black-small-mesh-fishnet-knee-highs",
+    "name_en": "Black small-mesh fishnet knee-highs",
+    "name_zh": "黑色小网眼中筒网袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "knee-highs",
+      "length": "below-knee",
+      "denier": 20,
+      "material": "mesh",
+      "colour": "black",
+      "pattern": "small diamond fishnet",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
