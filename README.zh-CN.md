@@ -31,7 +31,7 @@
 
 1. **参数体系（taxonomy）**——中英双语的 legwear 参数系统，个别动漫社区术语在相关处注明。见 `skills/stocking-forge/references/taxonomy.md`。
 2. **跨模型适配器**——同一个预设按不同模型家族翻译（动漫用标签风、写真用自然语言），包含负面提示词和已知失败模式。适配规则仍在用真实模型验证中，见下方状态说明。
-3. **预设种子库**——41 个结构化预设规格（目录：[docs/preset-catalog.md](docs/preset-catalog.md)）；预设只有记录了模型、种子和测试图才获得 `tested` 条目，并按质量标准审核。
+3. **预设种子库**——42 个结构化预设规格（目录：[docs/preset-catalog.md](docs/preset-catalog.md)）；预设只有记录了模型、种子和测试图才获得 `tested` 条目，并按质量标准审核。
 4. **贡献者飞轮（路线图）**——预设已可通过网页表单提交（不用会 Git）且作者署名永久保留；每月主题挑战为计划中，见 [docs/community.md](docs/community.md)。
 
 ## 快速开始
@@ -69,7 +69,7 @@ skills/stocking-forge/
   assets/presets.json       # 预设种子库（结构化数据）
 scripts/build_prompt.py     # 确定性的预设 -> 提示词翻译器
 examples/                   # 示例渲染（参数、提示词与来源）
-docs/preset-catalog.md      # 41 个种子预设规格目录
+docs/preset-catalog.md      # 42 个种子预设规格目录
 docs/community.md           # 月度挑战与参与方式
 tests/                      # 适配器测试（python3 -m unittest discover -s tests）
 ```
@@ -78,10 +78,10 @@ tests/                      # 适配器测试（python3 -m unittest discover -s 
 
 如实说明项目现状：
 
-- **已有：**参数体系、跨模型适配器（动漫+写真）、41 个结构化预设规格、
+- **已有：**参数体系、跨模型适配器（动漫+写真）、42 个结构化预设规格、
   6 对示例图（动漫+写真，生成时无可用种子，来源见
   [examples/](examples/README.md)）。
-- **尚未：**41 个种子规格**全部未实测**（在记录带模型+种子的渲染之前
+- **尚未：**42 个种子规格**全部未实测**（在记录带模型+种子的渲染之前
   `tested` 为空）；适配器输出尚未在 Illustrious/NoobAI/NovelAI/Flux/SDXL
   上做端到端验证。
 - **路线图：**逐个预设补齐实测条目、扩充画廊、启动月度挑战
