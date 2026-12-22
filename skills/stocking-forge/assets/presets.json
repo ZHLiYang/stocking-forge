@@ -1024,5 +1024,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "pink-white-striped-thighhighs",
+    "name_en": "Pink-and-white striped thigh-highs",
+    "name_zh": "粉白横条纹过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "cotton knit",
+      "colour": "pink with white stripes",
+      "pattern": "horizontal stripe",
+      "trim": "ribbed elastic band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
