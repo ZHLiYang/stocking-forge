@@ -541,5 +541,30 @@ class TestMicroPolkaDot(unittest.TestCase):
         self.assertIn("80-denier opaque", positive)
 
 
+class TestPresetJsonSchema(unittest.TestCase):
+    """presets.schema.json must stay in sync with the validator rules."""
+
+    def test_schema_in_sync_with_validator(self):
+        self.assertEqual(validate_presets.check_schema(), [])
+
+    def test_schema_describes_ten_axes_and_pairings(self):
+        schema = json.loads(
+            validate_presets.SCHEMA_PATH.read_text(encoding="utf-8"))
+        spec = schema["$defs"]["spec"]
+        self.assertEqual(tuple(spec["required"]),
+                         validate_presets.SPEC_AXES)
+        pairings = {
+            rule["if"]["properties"]["type"]["const"]:
+                set(rule["then"]["properties"]["length"]["enum"])
+            for rule in spec["allOf"]}
+        self.assertEqual(pairings, validate_presets.TYPE_LENGTHS)
+        # Every current preset value fits the schema's type/length enums.
+        type_enum = set(spec["properties"]["type"]["enum"])
+        length_enum = set(spec["properties"]["length"]["enum"])
+        for preset in build_prompt.load_presets():
+            self.assertIn(preset["spec"]["type"], type_enum)
+            self.assertIn(preset["spec"]["length"], length_enum)
+
+
 if __name__ == "__main__":
     unittest.main()
