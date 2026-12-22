@@ -476,5 +476,26 @@ class TestCheckeredPattern(unittest.TestCase):
         self.assertIn("black and white", positive)
 
 
+class TestIcyBlueColour(unittest.TestCase):
+    SPEC = {
+        "type": "pantyhose", "length": "full-leg", "denier": 80,
+        "material": "matte nylon", "colour": "icy blue, cool undertone",
+        "pattern": "solid", "trim": "plain waistband", "seam": "none",
+        "toe_heel": "reinforced toe", "fastening": "none",
+    }
+
+    def test_icy_blue_is_light_blue_not_plain_blue(self):
+        positive, _ = build_prompt.anime_prompt(self.SPEC)
+        self.assertIn("light_blue_legwear", positive)
+        self.assertNotIn("blue_legwear,", positive.replace(
+            "light_blue_legwear", ""))
+        self.assertIn("opaque_legwear", positive)
+
+    def test_icy_blue_photo_phrase(self):
+        positive, _ = build_prompt.photo_prompt(self.SPEC)
+        self.assertIn("icy blue", positive)
+        self.assertIn("80-denier opaque", positive)
+
+
 if __name__ == "__main__":
     unittest.main()
