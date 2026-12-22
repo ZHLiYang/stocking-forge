@@ -497,5 +497,26 @@ class TestIcyBlueColour(unittest.TestCase):
         self.assertIn("80-denier opaque", positive)
 
 
+class TestSeafoamGreenColour(unittest.TestCase):
+    SPEC = {
+        "type": "pantyhose", "length": "full-leg", "denier": 80,
+        "material": "matte nylon", "colour": "seafoam green, cool undertone",
+        "pattern": "solid", "trim": "plain waistband", "seam": "none",
+        "toe_heel": "reinforced toe", "fastening": "none",
+    }
+
+    def test_seafoam_is_light_green_not_plain_green(self):
+        positive, _ = build_prompt.anime_prompt(self.SPEC)
+        self.assertIn("light_green_legwear", positive)
+        self.assertNotIn("green_legwear,", positive.replace(
+            "light_green_legwear", ""))
+        self.assertIn("opaque_legwear", positive)
+
+    def test_seafoam_photo_phrase(self):
+        positive, _ = build_prompt.photo_prompt(self.SPEC)
+        self.assertIn("seafoam green", positive)
+        self.assertIn("80-denier opaque", positive)
+
+
 if __name__ == "__main__":
     unittest.main()
