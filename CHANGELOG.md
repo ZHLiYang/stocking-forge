@@ -4,10 +4,10 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 43 specs (latest:
-  `lavender-opaque-matte-thighhighs`, from cosplay-community legwear
-  colour data where lavender is among the most-used character-design
-  colours; previous: `chocolate-brown-opaque-matte-pantyhose`,
+- Preset library grown 30 → 44 specs (latest:
+  `olive-sheer-matte-pantyhose`, from fall/winter 2026 fashion coverage
+  of sheer olive hosiery; previous: `lavender-opaque-matte-thighhighs`,
+  `chocolate-brown-opaque-matte-pantyhose`,
   `plum-sheer-matte-pantyhose`; untested, `tested: []`).
 - CLI: `--random` (seedable), `--search`, `--list --type`.
 - Docs: denier visual guide, colour glossary, Midjourney adapter notes,
