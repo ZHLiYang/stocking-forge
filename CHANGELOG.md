@@ -7,9 +7,11 @@
   assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 68 specs (latest:
-  `chocolate-sheer-matte-pantyhose`, from 2026 sheer-brown hosiery coverage
-  (15–30D chocolate/coffee tones worn in place of black); previous:
+- Preset library grown 30 → 69 specs (latest:
+  `black-white-checkered-thighhighs`, from 2026 cosplay checkerboard
+  thigh-high coverage, with a dedicated checkered adapter mapping
+  (distinct from plaid, both colours kept); previous:
+  `chocolate-sheer-matte-pantyhose`,
   `cream-ribbed-knee-socks`,
   `blue-white-striped-thighhighs`, `grey-sheer-matte-pantyhose`, `black-white-striped-thighhighs`, `black-opaque-matte-thighhighs`, `burgundy-opaque-matte-pantyhose`,
   `black-sheer-matte-pantyhose`,
