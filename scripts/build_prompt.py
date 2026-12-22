@@ -397,7 +397,9 @@ def _pattern_phrase(spec):
         return (f"even diamond fishnet mesh, {size}, pattern following the "
                 "curve of the leg without distortion")
     if "polka" in pattern:
-        return "evenly spaced polka dots, consistent dot size from thigh to ankle"
+        scale = "tiny micro " if ("micro" in pattern or "tiny" in pattern) else ""
+        return (f"evenly spaced {scale}polka dots, consistent dot size "
+                "from thigh to ankle")
     if "horizontal stripe" in pattern:
         return ("horizontal stripes encircling the leg, evenly spaced, "
                 "stripes staying level around the leg")
