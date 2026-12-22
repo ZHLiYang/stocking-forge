@@ -1233,5 +1233,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "blue-white-striped-thighhighs",
+    "name_en": "Blue-and-white striped thigh-highs",
+    "name_zh": "蓝白横条纹过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "cotton knit",
+      "colour": "blue with white stripes",
+      "pattern": "horizontal stripe",
+      "trim": "ribbed elastic band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
