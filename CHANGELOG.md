@@ -7,10 +7,10 @@
   assistants and search engines can find and correctly use the project.
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 64 specs (latest:
-  `black-white-striped-thighhighs`, from cosplay/anime striped
-  thigh-high coverage (black-and-white as the most versatile colourway,
-  all-over horizontal stripes); previous: `black-opaque-matte-thighhighs`, `burgundy-opaque-matte-pantyhose`,
+- Preset library grown 30 → 65 specs (latest:
+  `grey-sheer-matte-pantyhose`, from fall/winter 2026 grey hosiery
+  coverage (sheer grey as the softer-than-black neutral, 15–30D evening
+  register); previous: `black-white-striped-thighhighs`, `black-opaque-matte-thighhighs`, `burgundy-opaque-matte-pantyhose`,
   `black-sheer-matte-pantyhose`,
   `black-opaque-matte-pantyhose`, `mustard-sheer-matte-pantyhose`,
   `white-opaque-matte-thighhighs`,
