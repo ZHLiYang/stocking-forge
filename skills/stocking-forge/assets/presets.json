@@ -967,5 +967,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "black-mini-heart-sheer-pantyhose",
+    "name_en": "Black mini-heart sheer pantyhose",
+    "name_zh": "黑色迷你爱心透肤连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "black, cool undertone",
+      "pattern": "mini heart",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
