@@ -1,0 +1,45 @@
+# Preset Catalog / 预设目录
+
+30 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
+All presets are untested design specs (`tested: []`) until a rendering with model + seed is reviewed in.
+
+| # | id | 中文名 | English name | 类型 type | 透度 opacity (denier) | 图案 pattern |
+|---|---|---|---|---|---|---|
+| 1 | `black-sheer-lace-thighhigh` | 黑色透肤蕾丝边过膝袜 | Black sheer lace-top thigh-highs | thigh-highs | 透肤 (15D) | solid |
+| 2 | `white-opaque-ribbed-overknee` | 白色不透罗纹过膝袜 | White opaque ribbed over-knee socks | thigh-highs | 不透 (110D) | vertical rib |
+| 3 | `nude-ultra-sheer-pantyhose` | 肤色极透连裤袜 | Nude ultra-sheer pantyhose | pantyhose | 极透 (5D) | solid |
+| 4 | `diamond-fishnet-tights` | 中号菱形网袜 | Medium diamond fishnet tights | fishnet tights | 半透 (30D) | medium diamond fishnet |
+| 5 | `back-seam-cuban-heel` | 后竖线古巴跟复古袜 | Back-seam stockings with Cuban heel | garter stockings | 透肤 (15D) | solid |
+| 6 | `gradient-sunset-thighhigh` | 落日渐变过膝袜 | Sunset gradient thigh-highs | thigh-highs | 半哑光 (60D) | gradient |
+| 7 | `coffee-sheer-glossy-pantyhose` | 咖啡色透肤油亮连裤袜 | Coffee sheer glossy pantyhose | pantyhose | 透肤 (15D) | solid |
+| 8 | `grey-opaque-matte-pantyhose` | 炭灰色不透哑光连裤袜 | Charcoal grey opaque matte pantyhose | pantyhose | 不透 (110D) | solid |
+| 9 | `burgundy-semi-sheer-velvet-pantyhose` | 酒红色半透天鹅绒感连裤袜 | Burgundy semi-sheer velvet-touch pantyhose | pantyhose | 半透 (30D) | solid |
+| 10 | `polka-dot-sheer-pantyhose` | 波点透肤连裤袜 | Polka-dot sheer pantyhose | pantyhose | 透肤 (20D) | polka dot |
+| 11 | `floral-print-sheer-pantyhose` | 花卉印花透肤连裤袜 | Floral-print sheer pantyhose | pantyhose | 透肤 (20D) | floral print |
+| 12 | `navy-striped-thighhigh` | 藏青色条纹过膝袜 | Navy striped thigh-highs | thigh-highs | 半哑光 (60D) | horizontal stripe |
+| 13 | `pink-lace-ribbon-thighhigh` | 粉色蕾丝蝴蝶结过膝袜 | Pastel pink lace-ribbon thigh-highs | thigh-highs | 半透 (30D) | solid |
+| 14 | `ivory-floral-lace-thighhigh` | 象牙白花卉蕾丝过膝袜 | Ivory floral lace thigh-highs | thigh-highs | 半透 (40D) | floral lace |
+| 15 | `emerald-velvet-thighhigh` | 翡翠绿天鹅绒过膝袜 | Emerald velvet thigh-highs | thigh-highs | 不透 (90D) | solid |
+| 16 | `lettering-side-thighhigh` | 侧边字母过膝袜 | Side-lettering thigh-highs | thigh-highs | 半哑光 (50D) | vertical lettering along outer calf |
+| 17 | `mustard-ribbed-knee-socks` | 芥末黄罗纹中筒袜 | Mustard ribbed knee socks | knee-highs | 不透 (100D) | vertical rib |
+| 18 | `argyle-knee-socks` | 菱格纹中筒袜 | Argyle knee socks | knee-highs | 半哑光 (80D) | argyle |
+| 19 | `sheer-black-scallop-knee-highs` | 黑色透肤花边中筒袜 | Sheer black scallop-edge knee-highs | knee-highs | 透肤 (15D) | solid |
+| 20 | `white-lace-ankle-socks` | 白色蕾丝花边短袜 | White lace-frill ankle socks | ankle socks | 半哑光 (60D) | solid |
+| 21 | `pastel-striped-ankle-socks` | 粉彩条纹短袜 | Pastel striped ankle socks | ankle socks | 半哑光 (70D) | horizontal stripe |
+| 22 | `blush-satin-bow-ankle-socks` | 腮红粉缎面蝴蝶结短袜 | Blush satin-bow ankle socks | ankle socks | 半哑光 (50D) | solid |
+| 23 | `small-mesh-fishnet-thighhigh` | 小网眼过膝网袜 | Small-mesh fishnet thigh-highs | thigh-highs | 透肤 (20D) | small diamond fishnet |
+| 24 | `nude-fishnet-pantyhose` | 肤色网袜连裤袜 | Nude fishnet pantyhose | fishnet tights | 透肤 (20D) | medium diamond fishnet |
+| 25 | `white-large-diamond-fishnet-tights` | 白色大菱形网袜 | White large-diamond fishnet tights | fishnet tights | 半透 (30D) | large diamond fishnet |
+| 26 | `ivory-satin-garter-stockings` | 象牙白缎面吊带袜 | Ivory satin-finish garter stockings | garter stockings | 透肤 (20D) | solid |
+| 27 | `red-seam-garter-stockings` | 肤色红后竖线吊带袜 | Nude garter stockings with red back seam | garter stockings | 透肤 (15D) | solid |
+| 28 | `cream-cable-knit-leg-warmers` | 奶油色绞花针织袜套 | Cream cable-knit leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | cable knit |
+| 29 | `grey-ribbed-leg-warmers` | 花灰色罗纹袜套 | Heather grey ribbed leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | vertical rib |
+| 30 | `pastel-gradient-leg-warmers` | 粉彩渐变袜套 | Pastel gradient leg warmers | leg warmers | 不透（针织袜套，不以丹尼尔计 / knit, denier n/a） | gradient |
+
+## Coverage / 覆盖分布
+
+- **Type 类型**: thigh-highs ×9, pantyhose ×6, knee-highs ×3, fishnet tights ×3, garter stockings ×3, ankle socks ×3, leg warmers ×3
+- **Material 材质**: matte nylon ×11, mesh ×4, cotton knit ×3, ribbed cotton knit ×2, glossy nylon ×1, velvet-touch nylon ×1, floral lace ×1, velvet ×1, cotton knit with lace ×1, cotton knit with satin trim ×1, satin-finish nylon ×1, cable-knit wool blend ×1, ribbed knit ×1, fluffy knit ×1
+- **Pattern 图案**: solid ×13, vertical rib ×3, medium diamond fishnet ×2, gradient ×2, horizontal stripe ×2, polka dot ×1, floral print ×1, floral lace ×1, vertical lettering along outer calf ×1, argyle ×1, small diamond fishnet ×1, large diamond fishnet ×1, cable knit ×1
+- **Opacity 透度**: 透肤 ×10, 不透 ×4, 极透 ×1, 半透 ×5, 半哑光 ×7, 针织袜套不以丹尼尔计 ×3
+- **Denier range**: 5D–110D（针织袜套 leg warmers 不以丹尼尔计，适配器不输出 denier 措辞；其 spec.denier 仅作内部不透明度代理值）
