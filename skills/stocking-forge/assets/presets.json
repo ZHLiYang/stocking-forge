@@ -796,5 +796,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "lavender-opaque-matte-thighhighs",
+    "name_en": "Lavender opaque matte thigh-highs",
+    "name_zh": "薰衣草紫不透哑光过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "lavender, cool undertone",
+      "pattern": "solid",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
