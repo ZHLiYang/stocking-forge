@@ -1,6 +1,6 @@
 # Preset Catalog / 预设目录
 
-70 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
+72 structured legwear design presets from `skills/stocking-forge/assets/presets.json`.
 All presets are untested design specs (`tested: []`) until a rendering with model + seed is reviewed in.
 
 | # | id | 中文名 | English name | 类型 type | 透度 opacity (denier) | 图案 pattern |
@@ -76,11 +76,12 @@ All presets are untested design specs (`tested: []`) until a rendering with mode
 | 69 | `black-white-checkered-thighhighs` | 黑白棋盘格过膝袜 | Black-and-white checkered thigh-highs | thigh-highs | 不透 (80D) | checkered |
 | 70 | `lavender-sheer-matte-pantyhose` | 薰衣草紫透肤哑光连裤袜 | Lavender sheer matte pantyhose | pantyhose | 透肤 (20D) | solid |
 | 71 | `white-satin-bow-thighhighs` | 白色不透缎面蝴蝶结过膝袜 | White opaque satin-bow thigh-highs | thigh-highs | 不透 (80D) | solid |
+| 72 | `black-sheer-matte-knee-highs` | 黑色透肤哑光中筒袜 | Black sheer matte knee-highs | knee-highs | 透肤 (20D) | solid |
 
 ## Coverage / 覆盖分布
 
-- **Type 类型**: thigh-highs ×23, pantyhose ×28, knee-highs ×6, garter stockings ×4, leg warmers ×4, fishnet tights ×3, ankle socks ×3
-- **Material 材质**: matte nylon ×38, mesh ×6, cotton knit ×7, ribbed cotton knit ×3, floral lace ×3, velvet ×2, satin-finish nylon ×2, cable-knit wool blend ×3, ribbed knit ×2, glossy nylon ×1, velvet-touch nylon ×1, cotton knit with lace ×1, cotton knit with satin trim ×1, fluffy knit ×1
-- **Pattern 图案**: solid ×36, vertical rib ×5, horizontal stripe ×6, small diamond fishnet ×3, medium diamond fishnet ×2, gradient ×2, floral lace ×3, cable knit ×3, polka dot ×1, floral print ×1, vertical lettering along outer calf ×1, argyle ×2, large diamond fishnet ×1, mini heart ×1, plaid ×1, checkered ×1, tonal star print ×1, mini bow print ×1
-- **Opacity 透度**: 透肤 ×24, 不透 ×31（含针织袜套 ×4，不以丹尼尔计）, 半透 ×7, 半哑光 ×8, 极透 ×1
+- **Type 类型**: thigh-highs ×23, pantyhose ×28, knee-highs ×7, garter stockings ×4, leg warmers ×4, fishnet tights ×3, ankle socks ×3
+- **Material 材质**: matte nylon ×39, mesh ×6, cotton knit ×7, ribbed cotton knit ×3, floral lace ×3, velvet ×2, satin-finish nylon ×2, cable-knit wool blend ×3, ribbed knit ×2, glossy nylon ×1, velvet-touch nylon ×1, cotton knit with lace ×1, cotton knit with satin trim ×1, fluffy knit ×1
+- **Pattern 图案**: solid ×37, vertical rib ×5, horizontal stripe ×6, small diamond fishnet ×3, medium diamond fishnet ×2, gradient ×2, floral lace ×3, cable knit ×3, polka dot ×1, floral print ×1, vertical lettering along outer calf ×1, argyle ×2, large diamond fishnet ×1, mini heart ×1, plaid ×1, checkered ×1, tonal star print ×1, mini bow print ×1
+- **Opacity 透度**: 透肤 ×25, 不透 ×31（含针织袜套 ×4，不以丹尼尔计）, 半透 ×7, 半哑光 ×8, 极透 ×1
 - **Denier range**: 5D–110D（针织袜套 leg warmers 不以丹尼尔计，适配器不输出 denier 措辞；其 spec.denier 仅作内部不透明度代理值）
