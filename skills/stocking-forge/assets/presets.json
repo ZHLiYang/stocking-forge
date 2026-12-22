@@ -1480,5 +1480,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "cobalt-blue-floral-lace-pantyhose",
+    "name_en": "Cobalt blue floral lace pantyhose",
+    "name_zh": "钴蓝花卉蕾丝连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 30,
+      "material": "floral lace",
+      "colour": "cobalt blue, cool undertone",
+      "pattern": "floral lace",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
