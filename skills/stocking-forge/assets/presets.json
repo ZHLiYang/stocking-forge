@@ -1556,5 +1556,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "baby-blue-opaque-matte-thighhighs",
+    "name_en": "Baby blue opaque matte thigh-highs",
+    "name_zh": "婴儿蓝不透哑光过膝袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "thigh-highs",
+      "length": "mid-thigh",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "baby blue, cool undertone",
+      "pattern": "solid",
+      "trim": "plain band",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "stay-up silicone band"
+    },
+    "tested": []
   }
 ]
