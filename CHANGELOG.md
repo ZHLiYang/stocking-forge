@@ -4,9 +4,10 @@
 
 - Gallery expanded to six anime+photoreal example pairs; README badges and
   one-command install (`npx skills add ZHLiYang/stocking-forge`).
-- Preset library grown 30 → 51 specs (latest:
-  `forest-green-opaque-matte-pantyhose`, from winter 2026 coloured-
-  tights coverage; previous: `violet-opaque-matte-thighhighs`,
+- Preset library grown 30 → 52 specs (latest:
+  `black-mini-heart-sheer-pantyhose`, from December 2026 e-commerce
+  patterned-hosiery coverage; previous: `forest-green-opaque-matte-pantyhose`,
+  `violet-opaque-matte-thighhighs`,
   `charcoal-argyle-pantyhose`,
   `burgundy-floral-lace-pantyhose`,
   `charcoal-cable-knit-pantyhose`,
