@@ -1461,5 +1461,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "white-micro-polka-dot-opaque-pantyhose",
+    "name_en": "White opaque micro polka-dot pantyhose",
+    "name_zh": "白色不透黑微波点连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "white with black micro dots",
+      "pattern": "micro polka dot",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
