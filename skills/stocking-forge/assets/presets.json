@@ -1271,5 +1271,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "chocolate-sheer-matte-pantyhose",
+    "name_en": "Chocolate sheer matte pantyhose",
+    "name_zh": "巧克力棕透肤哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 20,
+      "material": "matte nylon",
+      "colour": "chocolate brown, warm undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
