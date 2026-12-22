@@ -1385,5 +1385,24 @@
       "fastening": "none"
     },
     "tested": []
+  },
+  {
+    "id": "icy-blue-opaque-matte-pantyhose",
+    "name_en": "Icy blue opaque matte pantyhose",
+    "name_zh": "冰蓝色不透哑光连裤袜",
+    "author": "maintainer",
+    "spec": {
+      "type": "pantyhose",
+      "length": "full-leg",
+      "denier": 80,
+      "material": "matte nylon",
+      "colour": "icy blue, cool undertone",
+      "pattern": "solid",
+      "trim": "plain waistband",
+      "seam": "none",
+      "toe_heel": "reinforced toe",
+      "fastening": "none"
+    },
+    "tested": []
   }
 ]
