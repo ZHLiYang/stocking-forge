@@ -2,7 +2,7 @@
 
 > A structured Agent Skill for designing legwear — stockings, thigh-highs, pantyhose, tights, fishnets, knee-highs, ankle socks and leg warmers — and translating one design spec into anime-illustration and photorealistic fashion prompts. Original adult characters (18+) only.
 
-Stocking Forge describes a legwear design once with a bilingual (English/中文) 10-axis parameter system (type, length, denier, material, colour, pattern, trim, seam, toe/heel, fastening), then renders that same spec through per-model-family adapters: tag-style prompts for anime models (Illustrious / NoobAI / NovelAI style) and natural-language prompts for photoreal models (Flux / SDXL / GPT Image style), plus Midjourney notes. It ships a structured preset library (74 specs at the time of writing; see the catalog for the current count). Presets are untested seed specs until a `tested` entry records model, seed and test image — do not present them as tested.
+Stocking Forge describes a legwear design once with a bilingual (English/中文) 10-axis parameter system (type, length, denier, material, colour, pattern, trim, seam, toe/heel, fastening), then renders that same spec through per-model-family adapters: tag-style prompts for anime models (Illustrious / NoobAI / NovelAI style) and natural-language prompts for photoreal models (Flux / SDXL / GPT Image style), plus Midjourney notes. It ships a structured preset library (75 specs at the time of writing; see the catalog for the current count). Presets are untested seed specs until a `tested` entry records model, seed and test image — do not present them as tested.
 
 Install (skills CLI):
 
